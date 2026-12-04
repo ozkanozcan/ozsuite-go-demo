@@ -1,0 +1,20 @@
+# Only the sources and the public assets go into the build.
+.git
+.gitignore
+.dockerignore
+.env
+.env.*
+.air.toml
+Dockerfile
+fly.toml
+README.md
+LICENSE.md
+docs
+node_modules
+ozsuite-go-demo
+app
+storage/app/*.sqlite
+storage/app/*.sqlite-*
+storage/logs/*.log
+storage/framework/air
+storage/framework/air-queue
