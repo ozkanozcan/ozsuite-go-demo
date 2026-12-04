@@ -25,6 +25,7 @@ require (
 	github.com/ozkanozcan/ozsuite-go/laravelgo/laratrust v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/lighthouse v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/localization v0.1.0
+	github.com/ozkanozcan/ozsuite-go/laravelgo/logfake v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/logviewer v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/migrationgen v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/modelfilter v0.1.0
@@ -92,7 +93,6 @@ require (
 	github.com/ozkanozcan/ozsuite-go/holidays v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/iletimerkezi v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/laratrust v0.1.0 // indirect
-	github.com/ozkanozcan/ozsuite-go/laravelgo/logfake v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/lighthouse v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/localization v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/logfake v0.1.0 // indirect
