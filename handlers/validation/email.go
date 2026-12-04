@@ -8,6 +8,8 @@ import (
 	"go.laravel.com/web"
 
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/disposableemail"
+
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
 )
 
 // emailPanel is the state of the disposable email form.
@@ -24,7 +26,7 @@ type emailForm struct {
 // Rules implements validation.Validatable.
 func (f *emailForm) Rules() validation.Rules {
 	return validation.For(f,
-		rule.Field(&f.Email, rule.Required, rule.Email, disposableemail.Indisposable{}),
+		rule.Field(&f.Email, rule.Required, ozsuite.OnPublic(rule.Max(254)), rule.Email, disposableemail.Indisposable{}),
 	)
 }
 

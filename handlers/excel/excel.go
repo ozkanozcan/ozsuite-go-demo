@@ -16,13 +16,15 @@ import (
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/fastexcel"
 
 	"github.com/ozkanozcan/ozsuite-go-demo/models"
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
 )
 
 // previewRows is how many imported rows the page prints; the import itself
 // stops at maxRows.
 const (
-	previewRows = 25
-	maxRows     = 1000
+	previewRows   = 25
+	maxRows       = 1000
+	maxPublicRows = 200
 )
 
 type page struct {
@@ -42,9 +44,12 @@ type ImportForm struct {
 	File *web.Upload `json:"file"`
 }
 
-// Rules requires a file of at most 2 MB.
+// Rules requires a file of at most 2 MB. The public demo takes at most 1 MB
+// and only a spreadsheet, by its name and by its content.
 func (f *ImportForm) Rules() validation.Rules {
-	return validation.For(f, rule.Field(&f.File, rule.Required, rule.Max(2048)))
+	return validation.For(f, rule.Field(&f.File, rule.Required, rule.Max(2048),
+		ozsuite.OnPublic(rule.Max(1024), rule.Extensions("xlsx", "ods", "csv"), rule.Mimes("xlsx", "ods", "csv", "txt")),
+	))
 }
 
 // Show renders the export links and the import form.
@@ -79,7 +84,11 @@ func Import(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	rows, err := fastexcel.ImportUpload(fastexcel.From(r).LimitRows(maxRows), form.File)
+	limit := maxRows
+	if ozsuite.IsPublic(r) {
+		limit = maxPublicRows
+	}
+	rows, err := fastexcel.ImportUpload(fastexcel.From(r).LimitRows(limit), form.File)
 	if err != nil {
 		return web.Abortf(http.StatusUnprocessableEntity, "The file could not be read as a spreadsheet: %v", err)
 	}

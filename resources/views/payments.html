@@ -12,6 +12,12 @@
         provider, so you see the exact request and the parsed answer and nothing leaves this machine. With credentials
         a submit really sends, and only on submit, never when the page loads.
     </p>
+    {{if demoPublic}}
+        <div class="alert alert-warn" role="note">
+            Sending is disabled on the public demo: every card runs against the dry-run recorder, so the page shows the
+            request a provider would receive and nothing leaves the server.
+        </div>
+    {{end}}
     <div class="uses">
         <span class="tag">mollie</span>
         <span class="tag">paypal</span>

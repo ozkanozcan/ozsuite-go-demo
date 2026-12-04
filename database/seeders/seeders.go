@@ -139,3 +139,8 @@ func seedCategories(ctx context.Context) (map[string]*models.Category, error) {
 
 	return byName, nil
 }
+
+// PostCount is the number of posts the blog seeder creates. They get the ids 1
+// to PostCount in a fresh database; the public demo counts the posts above as
+// created by visitors.
+func PostCount() int { return len(demoTitles) }

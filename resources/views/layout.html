@@ -30,6 +30,10 @@
             </div>
         </header>
 
+        {{if demoPublic}}
+            <div class="demo-banner" role="note">{{publicBanner}}</div>
+        {{end}}
+
         <main class="container">
             {{breadcrumbs}}
 

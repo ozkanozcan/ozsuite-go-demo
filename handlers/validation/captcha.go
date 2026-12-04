@@ -16,7 +16,7 @@ type imageCaptchaForm struct {
 
 // Rules implements validation.Validatable.
 func (f *imageCaptchaForm) Rules() validation.Rules {
-	return validation.For(f, rule.Field(&f.Captcha, captcha.ImageRule{}))
+	return validation.For(f, rule.Field(&f.Captcha, ozsuite.OnPublic(rule.Max(32)), captcha.ImageRule{}))
 }
 
 // ImageCaptcha checks the answer against the image the session holds. The
@@ -39,7 +39,7 @@ type turnstileForm struct {
 
 // Rules implements validation.Validatable.
 func (f *turnstileForm) Rules() validation.Rules {
-	return validation.For(f, rule.Field(&f.Token, captcha.Rule{}))
+	return validation.For(f, rule.Field(&f.Token, ozsuite.OnPublic(rule.Max(2048)), captcha.Rule{}))
 }
 
 // Turnstile verifies the token server side. Without real keys the siteverify

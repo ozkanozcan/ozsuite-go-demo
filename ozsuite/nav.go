@@ -16,10 +16,14 @@ func SharePath(r *web.Request, next web.Next) *web.Response {
 }
 
 // ViewFuncs are the demo's own view functions.
-func ViewFuncs(context.Context) template.FuncMap {
+func ViewFuncs(ctx context.Context) template.FuncMap {
 	return template.FuncMap{
-		"demoNav":    func() []PageGroup { return PageGroups },
-		"pathActive": PathActive,
+		// demoPublic reports whether this is the public demo, for its banner
+		// and for the pages that would send to a provider.
+		"demoPublic":   func() bool { return IsPublic(ctx) },
+		"publicBanner": func() string { return PublicBanner },
+		"demoNav":      func() []PageGroup { return PageGroups },
+		"pathActive":   PathActive,
 		"navActive": func(current any, g PageGroup) bool {
 			for _, p := range g.Pages {
 				if PathActive(current, p.Path) {

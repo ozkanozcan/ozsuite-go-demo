@@ -108,6 +108,9 @@ func Send(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
+	if res := ozsuite.TooLong(r, 500, map[string]string{"channel": in.Channel, "recipient": in.Recipient, "text": in.Text}); res != nil {
+		return res
+	}
 	p := newPage(r, notify, mailing)
 	if in.Channel == "" {
 		in.Channel = notify.Channel
@@ -145,6 +148,9 @@ func Mail(r *web.Request) *web.Response {
 	in, err := r.Bind[mailForm]()
 	if err != nil {
 		return web.Fail(err)
+	}
+	if res := ozsuite.TooLong(r, 2000, map[string]string{"to": in.To, "subject": in.Subject, "body": in.Body}); res != nil {
+		return res
 	}
 	p := newPage(r, notify, mailing)
 	if in.To == "" {

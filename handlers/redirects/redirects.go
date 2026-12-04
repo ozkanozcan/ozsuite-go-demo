@@ -4,6 +4,7 @@ package redirects
 
 import (
 	"errors"
+	"fmt"
 	"time"
 
 	laravel "go.laravel.com"
@@ -41,11 +42,12 @@ type RuleForm struct {
 
 // Rules requires a path as From, a path on this site as To (the package would
 // also take another site's URL, which a public form must not offer) and one of
-// the redirect codes.
+// the redirect codes. The public demo also refuses backslashes, whitespace and
+// control characters, which browsers may turn into another site's URL.
 func (f *RuleForm) Rules() validation.Rules {
 	return validation.For(f,
-		rule.Field(&f.From, rule.Required, rule.Max(200)),
-		rule.Field(&f.To, rule.Required, rule.Max(500), rule.Regex(`^/([^/].*)?$`)),
+		rule.Field(&f.From, rule.Required, rule.Max(200), ozsuite.OnPublic(ozsuite.LocalPath{})),
+		rule.Field(&f.To, rule.Required, rule.Max(500), rule.Regex(`^/([^/].*)?$`), ozsuite.OnPublic(ozsuite.LocalPath{})),
 		rule.Field(&f.Code, rule.Required, rule.In(301, 302, 307, 308)),
 	)
 }
@@ -80,6 +82,9 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	if res := capVisitorRules(r, source, form.From); res != nil {
+		return res
+	}
 	if err := redirects.ValidateRule(form.From, form.To, form.Code); err != nil {
 		return web.Back().WithInput().WithError("to", err.Error())
 	}
@@ -102,4 +107,30 @@ func source(r *web.Request) (*redirects.MemorySource, error) {
 	}
 
 	return memory, nil
+}
+
+// MaxVisitorRules is how many rules visitors may add to the public demo.
+const MaxVisitorRules = 50
+
+// capVisitorRules refuses a new rule in the public demo once visitors added
+// MaxVisitorRules. Replacing an existing rule is always allowed.
+func capVisitorRules(r *web.Request, source *redirects.MemorySource, from string) *web.Response {
+	if !ozsuite.IsPublic(r) {
+		return nil
+	}
+	added := 0
+	for _, rl := range source.Rules() {
+		if rl.From == from {
+			return nil
+		}
+		if !ozsuite.IsDemoRule(rl.From) {
+			added++
+		}
+	}
+	if added >= MaxVisitorRules {
+		return web.Back().WithInput().WithError("from", fmt.Sprintf(
+			"The public demo holds at most %d added rules. They are removed when the data resets.", MaxVisitorRules))
+	}
+
+	return nil
 }

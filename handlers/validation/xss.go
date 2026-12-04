@@ -4,6 +4,8 @@ import (
 	"go.laravel.com/web"
 
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/xssprotection"
+
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
 )
 
 // xssSample is a comment with a script in it.
@@ -38,6 +40,9 @@ func XSS(r *web.Request) *web.Response {
 	}
 	if err := r.BindInto(&form); err != nil {
 		return web.Fail(err)
+	}
+	if res := ozsuite.TooLong(r, 2000, map[string]string{"comment": form.Comment}); res != nil {
+		return res
 	}
 
 	result := &xssResult{Protected: r.RouteIs("validation.xss"), Received: form.Comment}

@@ -77,6 +77,13 @@ func Store(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
+	if res := ozsuite.TooLong(r, 500, map[string]string{
+		"provider": in.Provider, "amount": in.Amount, "description": in.Description, "redirect_url": in.RedirectURL,
+		"prompt": in.Prompt, "model": in.Model, "mode": in.Mode, "query": in.Query,
+		"latitude": in.Latitude, "longitude": in.Longitude,
+	}); res != nil {
+		return res
+	}
 	f := withDefaults(in, defaults(r))
 	p := newPage(r, f)
 

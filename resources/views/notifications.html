@@ -12,6 +12,12 @@
         <code>.env</code> receives the request on a loopback recorder instead, so you see exactly what it would get
         and nothing is sent.
     </p>
+    {{if demoPublic}}
+        <div class="alert alert-warn" role="note">
+            Sending is disabled on the public demo: every channel and the mailer runs against the dry-run recorder, so the page shows the
+            request a provider would receive and nothing leaves the server.
+        </div>
+    {{end}}
     <div class="uses">
         <span class="tag">telegram</span>
         <span class="tag">whatsapp</span>

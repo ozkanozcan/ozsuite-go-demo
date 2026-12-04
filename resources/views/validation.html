@@ -50,6 +50,9 @@
                     No keys are set, so the app uses Cloudflare's documented test keys and does not load the widget script.
                     Post a test token instead: the siteverify call goes to the local dry-run recorder.
                 </p>
+                {{if demoPublic}}
+                    <p class="alert alert-warn" role="note">Sending is disabled on the public demo: siteverify always goes to the dry-run recorder.</p>
+                {{end}}
                 <div class="field">
                     <label for="cf-turnstile-response">Token</label>
                     <input type="text" id="cf-turnstile-response" name="cf-turnstile-response" value="{{old "cf-turnstile-response" .Turnstile.TestToken}}"{{with error "cf-turnstile-response"}} class="invalid"{{end}}>

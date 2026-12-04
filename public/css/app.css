@@ -270,3 +270,6 @@ i[class*="-desc"]::before { content: "\2193"; color: var(--accent); }
 .badge.live { background: var(--ok-soft); color: var(--ok); }
 .badge.dry { background: var(--warn-soft); color: var(--warn); }
 .muted { color: var(--muted); }
+
+/* Public demo */
+.demo-banner { background: var(--warn-soft); color: var(--warn); text-align: center; padding: 0.5rem 1rem; font-size: 0.9rem; border-bottom: 1px solid var(--border); }

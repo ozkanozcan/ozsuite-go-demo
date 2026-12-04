@@ -20,11 +20,13 @@ import (
 // settings. A provider with credentials stays as configured and is marked live.
 // A provider without them gets placeholder credentials and the dry-run
 // recorder as its API URL, so the application starts and no request leaves the
-// machine.
+// machine. In the public demo every provider runs against the recorder.
 
 const placeholder = "dry-run"
 
 func (d *Demo) dryRun(provider string, live bool) (string, bool) {
+	// The public demo never reaches a provider, whatever the environment holds.
+	live = live && !d.public
 	d.mu.Lock()
 	d.live[provider] = live
 	d.mu.Unlock()

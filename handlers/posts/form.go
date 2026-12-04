@@ -10,6 +10,7 @@ import (
 
 	"github.com/ozkanozcan/ozsuite-go-demo/handlers/blog"
 	"github.com/ozkanozcan/ozsuite-go-demo/models"
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
 )
 
 // PostForm is the input of the post editor.
@@ -25,7 +26,7 @@ type PostForm struct {
 func (f *PostForm) Rules() validation.Rules {
 	return validation.For(f,
 		rule.Field(&f.Title, rule.Required, rule.Max(160)),
-		rule.Field(&f.Body, rule.Required),
+		rule.Field(&f.Body, rule.Required, ozsuite.OnPublic(rule.Max(MaxPublicBody))),
 		rule.Field(&f.Status, rule.Required, rule.In("published", "draft")),
 		rule.Field(&f.Locale, rule.Required, rule.In("en", "tr")),
 		rule.Field(&f.CategoryID, rule.Required, rule.Exists("categories", "id")),
@@ -89,6 +90,9 @@ func Store(r *web.Request) *web.Response {
 	if err := model.Create(r, &post); err != nil {
 		return web.Fail(err)
 	}
+	if err := trimVisitorPosts(r); err != nil {
+		return web.Fail(err)
+	}
 	row, err := blog.Row(r, post)
 	if err != nil {
 		return web.Fail(err)
@@ -139,6 +143,9 @@ func Update(r *web.Request) *web.Response {
 		values["published_at"] = date.Now(r)
 	}
 	if err := model.Update(r, &post, values); err != nil {
+		return web.Fail(err)
+	}
+	if err := trimRevisions(r); err != nil {
 		return web.Fail(err)
 	}
 	row, err := blog.Row(r, post)

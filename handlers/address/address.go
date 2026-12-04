@@ -13,6 +13,8 @@ import (
 	core "github.com/ozkanozcan/ozsuite-go/turkiye"
 
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/turkiye"
+
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
 )
 
 // page is the data of the address view.
@@ -50,10 +52,10 @@ type storeAddress struct {
 func (f *storeAddress) Rules() validation.Rules {
 	return validation.For(f,
 		rule.Field(&f.Street, rule.Required, rule.Max(200)),
-		rule.Field(&f.Province, rule.Required, turkiye.Province{}),
-		rule.Field(&f.District, rule.Required, turkiye.DistrictOf{ProvinceField: "province"}),
-		rule.Field(&f.PostalCode, rule.Required, turkiye.PostalCode{ProvinceField: "province"}),
-		rule.Field(&f.Plate, turkiye.PlateCode{}),
+		rule.Field(&f.Province, rule.Required, ozsuite.OnPublic(rule.Max(100)), turkiye.Province{}),
+		rule.Field(&f.District, rule.Required, ozsuite.OnPublic(rule.Max(100)), turkiye.DistrictOf{ProvinceField: "province"}),
+		rule.Field(&f.PostalCode, rule.Required, ozsuite.OnPublic(rule.Max(10)), turkiye.PostalCode{ProvinceField: "province"}),
+		rule.Field(&f.Plate, ozsuite.OnPublic(rule.Max(10)), turkiye.PlateCode{}),
 	)
 }
 

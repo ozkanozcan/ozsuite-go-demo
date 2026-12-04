@@ -36,13 +36,14 @@ func peoplePackages(d *Demo) []laravel.Package {
 	return []laravel.Package{
 		agent.New(),
 		browserdetect.New(),
-		cloudflare.New(demoCloudflare),
-		geoip.New(demoGeoIP),
+		cloudflare.New(demoCloudflare, d.publicCloudflare),
+		geoip.New(d.publicGeoIP, demoGeoIP),
 		avatar.New(),
 		bouncer.New(func(c *bouncer.Config) { c.Tables = bouncer.PrefixedTables("bouncer_") }),
 		laratrust.New(),
 		lighthouse.New(
 			lighthouse.WithConfig(demoSchema),
+			lighthouse.WithConfig(d.publicGraphQL),
 			lighthouse.Resolver("PostExcerpt", postExcerpt),
 		),
 	}

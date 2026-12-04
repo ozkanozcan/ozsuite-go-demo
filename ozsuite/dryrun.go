@@ -201,6 +201,13 @@ func (r *Recorder) answerFor(provider, rest string) cannedResponse {
 	return cannedResponse{http.StatusOK, `{}`}
 }
 
+// Reset forgets every recorded request.
+func (r *Recorder) Reset() {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	r.exchanges = nil
+}
+
 func redact(value string) string {
 	scheme, _, found := strings.Cut(value, " ")
 	if found {
@@ -217,6 +224,9 @@ type Demo struct {
 
 	mu   sync.Mutex
 	live map[string]bool
+	// public is DEMO_PUBLIC: the application is open to strangers, see
+	// public.go.
+	public bool
 }
 
 // Live reports whether provider was configured from .env, so a page may
@@ -231,9 +241,15 @@ func (d *Demo) Live(provider string) bool {
 // DemoFrom returns the Demo service of the application that ctx carries.
 func DemoFrom(ctx context.Context) *Demo { return laravel.ServicesOf[*Demo](ctx) }
 
-// Register makes the Demo a package: it registers itself as a service.
+// Register makes the Demo a package: it registers itself as a service and,
+// with DEMO_PUBLIC=true, the protections of the public demo. It is the first
+// package, so the configure functions of the other packages see the mode.
 func (d *Demo) Register(app *laravel.Registrar) error {
+	d.public = app.Env().Bool("DEMO_PUBLIC", false)
 	app.Services(d)
+	if d.public {
+		d.registerPublic(app)
+	}
 
 	return nil
 }

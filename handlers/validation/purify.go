@@ -6,6 +6,8 @@ import (
 	"go.laravel.com/web"
 
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/purifier"
+
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
 )
 
 // profiles are the purifier profiles that are always registered.
@@ -41,7 +43,7 @@ func (f *purifyForm) Rules() validation.Rules {
 	return validation.For(f,
 		rule.Field(&f.HTML, rule.Required, rule.Max(5000)),
 		rule.Field(&f.Profile, rule.Required, rule.In(profiles...)),
-		rule.Field(&f.Name, purifier.NoHTML{}),
+		rule.Field(&f.Name, ozsuite.OnPublic(rule.Max(100)), purifier.NoHTML{}),
 	)
 }
 

@@ -20,7 +20,7 @@ func formsPackages(d *Demo) []laravel.Package {
 		turkiye.New(),
 		captcha.New(d.captcha),
 		captcha.NewImage(),
-		disposableemail.New(),
+		disposableemail.New(d.publicDisposableEmail),
 		purifier.New(),
 		xssprotection.New(),
 		qrcode.New(),
