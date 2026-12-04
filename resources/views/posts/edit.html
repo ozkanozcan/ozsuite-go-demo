@@ -2,7 +2,7 @@
 
 {{define "lang"}}{{.Locale}}{{end}}
 {{define "title"}}{{.Heading}}{{end}}
-{{define "head"}}<link rel="stylesheet" href="/css/blog.css">{{end}}
+{{define "head"}}<link rel="stylesheet" href="/css/blog.css?v={{assetVersion}}">{{end}}
 
 {{define "content"}}
     <h1>{{.Heading}}</h1>

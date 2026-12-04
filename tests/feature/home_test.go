@@ -27,6 +27,6 @@ func TestEveryPageAnswers(t *testing.T) {
 
 func TestEveryPageShowsTheContactCallToAction(t *testing.T) {
 	tests.New(t).Get("/").AssertOK().
-		AssertSee("Need this in your project?").
-		AssertSee(`<a class="button" href="https://ozkanozcan.com/#contact" rel="noopener">Get in touch</a>`)
+		AssertSee("Hire the developer behind these packages").
+		AssertSee(`utm_campaign=cta#contact" rel="noopener">Start a project</a>`)
 }

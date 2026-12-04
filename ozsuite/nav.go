@@ -22,6 +22,7 @@ func ViewFuncs(ctx context.Context) template.FuncMap {
 		// and for the pages that would send to a provider.
 		"demoPublic":   func() bool { return IsPublic(ctx) },
 		"publicBanner": func() string { return PublicBanner },
+		"assetVersion": AssetVersion,
 		"demoNav":      func() []PageGroup { return PageGroups },
 		"pathActive":   PathActive,
 		"navActive": func(current any, g PageGroup) bool {
