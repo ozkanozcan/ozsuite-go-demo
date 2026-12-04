@@ -230,6 +230,9 @@ type Demo struct {
 	public bool
 	// cta is DEMO_CTA: the layout shows the "Hire me" link and the offer box.
 	cta bool
+	// analyticsToken is DEMO_ANALYTICS_TOKEN: the layout loads Cloudflare Web
+	// Analytics (cookieless) and the CSP allows its beacon. Empty means off.
+	analyticsToken string
 	// base is the canonical base URL, see canonicalBase.
 	base string
 }
@@ -252,6 +255,7 @@ func DemoFrom(ctx context.Context) *Demo { return laravel.ServicesOf[*Demo](ctx)
 func (d *Demo) Register(app *laravel.Registrar) error {
 	d.public = app.Env().Bool("DEMO_PUBLIC", false)
 	d.cta = app.Env().Bool("DEMO_CTA", false)
+	d.analyticsToken = strings.TrimSpace(app.Env().String("DEMO_ANALYTICS_TOKEN", ""))
 	d.base = canonicalBase(d.public, app.Config().App.URL, app.Env().List("DEMO_HOSTS"))
 	app.Services(d)
 	// The application answers on the host of APP_URL and the hosts of

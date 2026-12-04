@@ -1,6 +1,7 @@
 package feature_test
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
@@ -38,4 +39,18 @@ func TestTheCallToActionIsHiddenByDefault(t *testing.T) {
 		AssertDontSee("Hire me").
 		AssertDontSee("Hire the developer behind these packages").
 		AssertSee("https://ozkanozcan.com/#contact")
+}
+
+func TestAnalyticsBeaconLoadsOnlyWithAToken(t *testing.T) {
+	res := tests.New(t, laraveltest.Env(map[string]string{"DEMO_ANALYTICS_TOKEN": "abc123"})).Get("/").AssertOK()
+	res.AssertSee(`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "abc123"}'></script>`)
+
+	// A hostile token cannot leave the attribute.
+	evil := tests.New(t, laraveltest.Env(map[string]string{"DEMO_ANALYTICS_TOKEN": `x"'></script><b>`})).Get("/").AssertOK()
+	evil.AssertSee(`{"token": "x&#34;&#39;&gt;&lt;/script&gt;&lt;b&gt;"}`)
+	if strings.Contains(evil.Body, "</script><b>") {
+		t.Error("the token left the attribute")
+	}
+
+	tests.New(t).Get("/").AssertOK().AssertDontSee("cloudflareinsights")
 }

@@ -113,6 +113,19 @@ func ShowsCTA(ctx context.Context) (cta bool) {
 	return DemoFrom(ctx).cta
 }
 
+// AnalyticsToken returns the Cloudflare Web Analytics token of the application
+// ctx carries (DEMO_ANALYTICS_TOKEN), or "" when analytics are off or there is
+// no application.
+func AnalyticsToken(ctx context.Context) (token string) {
+	defer func() {
+		if recover() != nil {
+			token = ""
+		}
+	}()
+
+	return DemoFrom(ctx).analyticsToken
+}
+
 // IsPublic reports whether the application ctx carries is the public demo.
 // Without an application it reports false.
 func IsPublic(ctx context.Context) (public bool) {
@@ -266,6 +279,26 @@ const ContentSecurityPolicy = "default-src 'self'; script-src 'self'; style-src 
 	"img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; " +
 	"form-action 'self'; frame-ancestors 'none'"
 
+// Hosts of Cloudflare Web Analytics, allowed by the CSP only when
+// DEMO_ANALYTICS_TOKEN is set.
+const (
+	analyticsScriptHost  = "https://static.cloudflareinsights.com"
+	analyticsConnectHost = "https://cloudflareinsights.com"
+)
+
+// contentSecurityPolicy is ContentSecurityPolicy, plus the hosts of the
+// Cloudflare Web Analytics beacon when DEMO_ANALYTICS_TOKEN is set.
+func (d *Demo) contentSecurityPolicy() string {
+	if d.analyticsToken == "" {
+		return ContentSecurityPolicy
+	}
+
+	return strings.NewReplacer(
+		"script-src 'self';", "script-src 'self' "+analyticsScriptHost+";",
+		"connect-src 'self';", "connect-src 'self' "+analyticsConnectHost+";",
+	).Replace(ContentSecurityPolicy)
+}
+
 func (d *Demo) securityHeaders(r *web.Request, res *web.Response) {
 	if res == nil {
 		return
@@ -282,7 +315,7 @@ func (d *Demo) securityHeaders(r *web.Request, res *web.Response) {
 	h.Set("X-Frame-Options", "DENY")
 	h.Set("Referrer-Policy", "strict-origin-when-cross-origin")
 	h.Set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()")
-	h.Set("Content-Security-Policy", ContentSecurityPolicy)
+	h.Set("Content-Security-Policy", d.contentSecurityPolicy())
 	if r.IsSecure() {
 		h.Set("Strict-Transport-Security", "max-age=31536000")
 	}

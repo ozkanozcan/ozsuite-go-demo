@@ -479,3 +479,24 @@ func TestPublicDemoResetsItsData(t *testing.T) {
 		t.Errorf("the recorder kept %d requests", len(got))
 	}
 }
+
+func TestPublicDemoAllowsTheAnalyticsBeaconOnlyWithAToken(t *testing.T) {
+	with := publicClient(t, map[string]string{"DEMO_ANALYTICS_TOKEN": "abc123"}).Get("/").AssertOK().
+		AssertSee("https://static.cloudflareinsights.com/beacon.min.js").
+		AssertSee("abc123")
+	csp := with.Header.Get("Content-Security-Policy")
+	t.Log(csp)
+	for _, want := range []string{
+		"script-src 'self' https://static.cloudflareinsights.com;",
+		"connect-src 'self' https://cloudflareinsights.com;",
+	} {
+		if !strings.Contains(csp, want) {
+			t.Errorf("the CSP lacks %q: %s", want, csp)
+		}
+	}
+
+	without := publicClient(t, nil).Get("/").AssertOK().AssertDontSee("cloudflareinsights")
+	if csp := without.Header.Get("Content-Security-Policy"); csp != ozsuite.ContentSecurityPolicy || strings.Contains(csp, "cloudflareinsights") {
+		t.Errorf("the CSP changed without a token: %s", csp)
+	}
+}

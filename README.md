@@ -117,6 +117,7 @@ The demo runs publicly at <https://godemo.ozkanozcan.com>. It is the same applic
   image, an error or a form result, carries `X-Robots-Tag: noindex, follow`. `/robots.txt` allows the canonical
   host except the GraphQL endpoint and disallows everything on other hosts; `/sitemap.xml` and `/llms.txt` list
   the pages. Every page has a canonical link and Open Graph and Twitter tags; the home page also has JSON-LD.
+- Cloudflare Web Analytics (cookieless) loads when `DEMO_ANALYTICS_TOKEN` is set; the CSP then also allows its beacon.
 - The SQLite database lives on the instance's ephemeral disk. `demo:start` migrates it fresh, seeds it and starts
   the server on every start, including a wake from scale to zero, and the server resets it in process every 6
   hours.
@@ -138,6 +139,7 @@ Environment variables, next to the ones Cloud sets itself (`APP_KEY`, `APP_ENV`,
 ```ini
 DEMO_PUBLIC=true
 DEMO_HOSTS=godemo.ozkanozcan.com,<environment>.laravel.cloud
+DEMO_ANALYTICS_TOKEN=<token>
 DATABASE_URL=sqlite:storage/app/demo.sqlite
 SESSION_DRIVER=database
 SESSION_LIFETIME=60
