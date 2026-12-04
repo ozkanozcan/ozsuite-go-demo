@@ -2,7 +2,55 @@
 
 {{define "title"}}Excel{{end}}
 
+{{define "head"}}<link rel="stylesheet" href="/css/data.css">{{end}}
+
 {{define "content"}}
     <h1>Excel</h1>
-    <p class="lead">This page is being built.</p>
+    <p class="lead">
+        Export the posts as an Excel or CSV file and read a spreadsheet back in. Titles that start with
+        <code>=</code> are written as text, so an export cannot carry a formula.
+    </p>
+    <div class="uses"><span class="tag">fastexcel</span></div>
+
+    <div class="grid grid-2">
+        <div class="card">
+            <h2>Export</h2>
+            <p class="muted">Every post: id, title, slug, locale, status, views and dates.</p>
+            <p>
+                <a class="button" href="/excel/export/xlsx">Download posts.xlsx</a>
+                <a class="button secondary" href="/excel/export/csv">Download posts.csv</a>
+            </p>
+            <pre class="code">x := fastexcel.From(r).EscapeFormulas(true)
+sheet := fastexcel.NewSheet("Posts", fastexcel.MapSlice(posts, postRow))
+return fastexcel.Download(x, "posts.xlsx", sheet)</pre>
+        </div>
+
+        <div class="card">
+            <h2>Import</h2>
+            <form method="post" action="/excel/import" enctype="multipart/form-data">
+                {{csrfField}}
+                <div class="field">
+                    <label for="file">An xlsx, ods or csv file <span class="hint">Up to 2 MB. The rows are shown, not saved: try the file you just exported.</span></label>
+                    <input type="file" id="file" name="file" accept=".xlsx,.ods,.csv"{{if error "file"}} class="invalid"{{end}}>
+                    {{with error "file"}}<div class="error-text">{{.}}</div>{{end}}
+                </div>
+                <button type="submit">Read the file</button>
+            </form>
+        </div>
+    </div>
+
+    {{with .Imported}}
+        <div class="card">
+            <h2>Rows read from {{.File}}</h2>
+            <p class="muted">Format: {{.Format}}. {{.Total}} data rows{{if gt .Total 25}}, the first 25 are shown{{end}}.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr>{{range .Headers}}<th>{{.}}</th>{{end}}</tr></thead>
+                    <tbody>
+                        {{range .Rows}}<tr>{{range .}}<td>{{.}}</td>{{end}}</tr>{{end}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {{end}}
 {{end}}
