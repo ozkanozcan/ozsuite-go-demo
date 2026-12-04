@@ -2,7 +2,77 @@
 
 {{define "title"}}Redirects{{end}}
 
+{{define "head"}}<link rel="stylesheet" href="/css/data.css">{{end}}
+
 {{define "content"}}
     <h1>Redirects</h1>
-    <p class="lead">This page is being built.</p>
+    <p class="lead">
+        A middleware turns a 404 into a redirect when a rule matches. Try
+        <a href="/old-post">/old-post</a> (301 to /posts) or <a href="/old-blog/hello">/old-blog/hello</a> (a rule
+        with a parameter). A URL no rule knows stays a 404 and is added to the log of missing URLs below.
+    </p>
+    <div class="uses"><span class="tag">redirects</span></div>
+
+    <div class="card">
+        <h2>Rules</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>From</th><th>To</th><th>Code</th><th>Hits</th><th>Note</th></tr></thead>
+                <tbody>
+                    {{range .Rules}}
+                        <tr><td><code>{{.From}}</code></td><td><code>{{.To}}</code></td><td>{{.Code}}</td><td>{{.Hits}}</td><td class="muted">{{.Note}}</td></tr>
+                    {{end}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Add a rule</h2>
+        <p class="muted">Rules live in memory: a restart goes back to the two above. Use <code>{name}</code> in both fields for a parameter.</p>
+        <form method="post" action="/admin/redirects">
+            {{csrfField}}
+            <div class="row">
+                <div class="field">
+                    <label for="from">From</label>
+                    <input type="text" id="from" name="from" value="{{old "from"}}" placeholder="/old-page"{{if error "from"}} class="invalid"{{end}}>
+                    {{with error "from"}}<div class="error-text">{{.}}</div>{{end}}
+                </div>
+                <div class="field">
+                    <label for="to">To</label>
+                    <input type="text" id="to" name="to" value="{{old "to"}}" placeholder="/posts"{{if error "to"}} class="invalid"{{end}}>
+                    {{with error "to"}}<div class="error-text">{{.}}</div>{{end}}
+                </div>
+                <div class="field">
+                    <label for="code">Status</label>
+                    <select id="code" name="code">
+                        <option value="301">301 moved permanently</option>
+                        <option value="302">302 found</option>
+                        <option value="307">307 temporary</option>
+                        <option value="308">308 permanent</option>
+                    </select>
+                    {{with error "code"}}<div class="error-text">{{.}}</div>{{end}}
+                </div>
+            </div>
+            <button type="submit">Add the rule</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Missing URLs</h2>
+        {{if .Missing}}
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Path</th><th>Hits</th><th>Last seen</th></tr></thead>
+                    <tbody>
+                        {{range .Missing}}
+                            <tr><td><code>{{.Path}}</code></td><td>{{.Hits}}</td><td>{{.LastSeen.Format "2006-01-02 15:04:05"}}</td></tr>
+                        {{end}}
+                    </tbody>
+                </table>
+            </div>
+        {{else}}
+            <p class="muted">Nothing missing yet. Open <a href="/no-such-page">/no-such-page</a> and come back.</p>
+        {{end}}
+    </div>
 {{end}}
