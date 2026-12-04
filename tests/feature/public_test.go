@@ -73,7 +73,7 @@ func publicClient(t *testing.T, extra map[string]string) *laraveltest.Client {
 // from returns a client whose requests come from their own address, so each
 // one has rate limits of its own.
 func from(c *laraveltest.Client, n int) *laraveltest.Client {
-	return c.WithHeader("Fly-Client-IP", fmt.Sprintf("203.0.113.%d", n%250+1))
+	return c.WithIP(fmt.Sprintf("203.0.113.%d", n%250+1))
 }
 
 func TestPublicDemoSendsNothingEvenWithCredentials(t *testing.T) {
@@ -285,15 +285,50 @@ func TestPublicDemoHeadersBannerAndRobots(t *testing.T) {
 	local.Get("/robots.txt").AssertNotFound()
 }
 
-func TestPublicDemoCountsByTheFlyClientAddress(t *testing.T) {
+func TestPublicDemoCountsByTheClientAddressBehindTrustedProxies(t *testing.T) {
 	c := publicClient(t, nil)
-	// A forged X-Forwarded-For does not give a visitor a new count.
+	// The request arrives from the platform's proxy (a private address) with
+	// the chain Cloudflare's edge built: whatever the client claimed, then the
+	// address that connected to the edge.
+	viaProxy := func(claimed string) *laraveltest.Client {
+		return c.WithIP("10.0.3.7").WithHeader("X-Forwarded-For", claimed+", 203.0.113.50, 172.70.1.1")
+	}
 	for i := range ozsuite.WritesPerMinute {
-		from(c, 1).WithHeader("X-Forwarded-For", fmt.Sprintf("198.51.100.%d", i)).
+		viaProxy(fmt.Sprintf("198.51.100.%d", i)).
 			Post("/validation/email", url.Values{"email": {"ada@example.com"}}).AssertOK()
 	}
-	from(c, 1).WithHeader("X-Forwarded-For", "198.51.100.200").
+	// A new claimed address does not give the client a new count.
+	viaProxy("198.51.100.200").Post("/validation/email", url.Values{"email": {"ada@example.com"}}).AssertTooManyRequests()
+	// Another client behind the same proxy has a count of its own.
+	c.WithIP("10.0.3.7").WithHeader("X-Forwarded-For", "203.0.113.51, 172.70.1.1").
+		Post("/validation/email", url.Values{"email": {"ada@example.com"}}).AssertOK()
+	// A client that connects directly cannot pick an address with the header.
+	for range ozsuite.WritesPerMinute {
+		c.WithIP("203.0.113.60").WithHeader("X-Forwarded-For", "198.51.100.1").
+			Post("/validation/email", url.Values{"email": {"ada@example.com"}}).AssertOK()
+	}
+	c.WithIP("203.0.113.60").WithHeader("X-Forwarded-For", "198.51.100.2").
 		Post("/validation/email", url.Values{"email": {"ada@example.com"}}).AssertTooManyRequests()
+}
+
+func TestPublicDemoAnswersOnAppURLAndDemoHosts(t *testing.T) {
+	production := map[string]string{
+		"APP_ENV": "production", "APP_DEBUG": "false", "APP_URL": "https://ozsuite-go-demo.laravel.cloud",
+		"DEMO_HOSTS": "godemo.ozkanozcan.com",
+	}
+	c := publicClient(t, production)
+	for _, host := range []string{"ozsuite-go-demo.laravel.cloud", "godemo.ozkanozcan.com"} {
+		c.Get("https://" + host + "/").AssertOK()
+	}
+	c.Get("https://evil.example/").AssertBadRequest()
+	// The health route answers before the host check and the rate limits.
+	c.Get("https://evil.example/up").AssertOK()
+
+	// Without DEMO_HOSTS only the host of APP_URL answers.
+	delete(production, "DEMO_HOSTS")
+	c = publicClient(t, production)
+	c.Get("https://ozsuite-go-demo.laravel.cloud/").AssertOK()
+	c.Get("https://godemo.ozkanozcan.com/").AssertBadRequest()
 }
 
 func TestPublicDemoResetsItsData(t *testing.T) {
