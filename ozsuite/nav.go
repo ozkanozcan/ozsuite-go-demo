@@ -21,6 +21,7 @@ func ViewFuncs(ctx context.Context) template.FuncMap {
 		// demoPublic reports whether this is the public demo, for its banner
 		// and for the pages that would send to a provider.
 		"demoPublic":   func() bool { return IsPublic(ctx) },
+		"demoCTA":      func() bool { return ShowsCTA(ctx) },
 		"publicBanner": func() string { return PublicBanner },
 		"assetVersion": AssetVersion,
 		"demoNav":      func() []PageGroup { return PageGroups },

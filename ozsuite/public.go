@@ -100,6 +100,19 @@ var heavyPaths = []string{
 // Public reports whether the application is the public demo.
 func (d *Demo) Public() bool { return d.public }
 
+// ShowsCTA reports whether the application ctx carries shows the "Hire me"
+// link and the offer box (DEMO_CTA=true). Without an application it reports
+// false.
+func ShowsCTA(ctx context.Context) (cta bool) {
+	defer func() {
+		if recover() != nil {
+			cta = false
+		}
+	}()
+
+	return DemoFrom(ctx).cta
+}
+
 // IsPublic reports whether the application ctx carries is the public demo.
 // Without an application it reports false.
 func IsPublic(ctx context.Context) (public bool) {

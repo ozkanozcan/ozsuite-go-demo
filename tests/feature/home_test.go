@@ -5,6 +5,7 @@ import (
 
 	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
 	"github.com/ozkanozcan/ozsuite-go-demo/tests"
+	"go.laravel.com/laraveltest"
 )
 
 func TestTheCatalogListsEveryPackage(t *testing.T) {
@@ -25,8 +26,16 @@ func TestEveryPageAnswers(t *testing.T) {
 	}
 }
 
-func TestEveryPageShowsTheContactCallToAction(t *testing.T) {
-	tests.New(t).Get("/").AssertOK().
+func TestTheCallToActionShowsWhenItIsSwitchedOn(t *testing.T) {
+	tests.New(t, laraveltest.Env(map[string]string{"DEMO_CTA": "true"})).Get("/").AssertOK().
+		AssertSee("Hire me").
 		AssertSee("Hire the developer behind these packages").
 		AssertSee(`utm_campaign=cta#contact" rel="noopener">Start a project</a>`)
+}
+
+func TestTheCallToActionIsHiddenByDefault(t *testing.T) {
+	tests.New(t).Get("/").AssertOK().
+		AssertDontSee("Hire me").
+		AssertDontSee("Hire the developer behind these packages").
+		AssertSee("https://ozkanozcan.com/#contact")
 }
