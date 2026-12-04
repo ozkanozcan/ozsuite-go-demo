@@ -11,6 +11,20 @@ application is [ozkanozcan/ozsuite-rust-demo](https://github.com/ozkanozcan/ozsu
 
 > Laravel Go (`go.laravel.com` v0.1.2) and the OzSuite packages are in beta. APIs may change before 1.0.
 
+## Screenshots
+
+| Home | Access (bouncer, laratrust) |
+| --- | --- |
+| ![Home page with the package catalog](docs/screenshots/home.png) | ![Roles and abilities matrix](docs/screenshots/access.png) |
+
+| Insights (trend) | QR codes and barcodes |
+| --- | --- |
+| ![Posts and views per month as SVG charts](docs/screenshots/insights.png) | ![QR code and barcode page](docs/screenshots/codes.png) |
+
+| GraphQL (lighthouse) | Visitor (agent, browserdetect, geoip, avatar) |
+| --- | --- |
+| ![GraphQL example queries](docs/screenshots/graphql.png) | ![Visitor page](docs/screenshots/visitor.png) |
+
 ## Running it
 
 You need Go 1.27 or later. There is no frontend build step: the pages are Go `html/template` views with plain
