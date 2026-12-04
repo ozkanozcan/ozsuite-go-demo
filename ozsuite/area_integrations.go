@@ -22,8 +22,8 @@ func integrationsPackages(d *Demo) []laravel.Package {
 	return []laravel.Package{
 		mollie.New(d.mollie),
 		paypal.New(d.paypal),
-		openai.New(),
-		geocoder.New(),
+		openai.New(d.openai),
+		geocoder.New(d.geocoder),
 		telegram.New(d.telegram),
 		whatsapp.New(d.whatsapp),
 		twilio.New(d.twilio),

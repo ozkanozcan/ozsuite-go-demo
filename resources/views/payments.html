@@ -2,7 +2,123 @@
 
 {{define "title"}}Payments and APIs{{end}}
 
+{{define "head"}}<link rel="stylesheet" href="/css/integrations.css">{{end}}
+
 {{define "content"}}
     <h1>Payments and APIs</h1>
-    <p class="lead">This page is being built.</p>
+    <p class="lead">
+        Four API clients, each called through its package. Without credentials in <code>.env</code> a card runs in
+        dry-run mode: the package builds and sends its real HTTP request to a loopback recorder that answers like the
+        provider, so you see the exact request and the parsed answer and nothing leaves this machine. With credentials
+        a submit really sends, and only on submit, never when the page loads.
+    </p>
+    <div class="uses">
+        <span class="tag">mollie</span>
+        <span class="tag">paypal</span>
+        <span class="tag">openai</span>
+        <span class="tag">geocoder</span>
+    </div>
+
+    <div class="grid grid-2">
+        <article class="card provider-card" id="mollie">
+            <div class="provider-head">
+                <h3>Mollie</h3>
+                {{if index .Live "mollie"}}<span class="badge live">live</span>{{else}}<span class="badge dry">dry-run</span>{{end}}
+            </div>
+            <p class="summary">Create a payment in euros with a description and a redirect URL, then send the customer to the checkout URL.</p>
+            <form method="post" action="/payments#mollie">
+                {{csrfField}}
+                <input type="hidden" name="provider" value="mollie">
+                <div class="row">
+                    <div class="field">
+                        <label for="mollie-amount">Amount (EUR)</label>
+                        <input id="mollie-amount" type="text" name="amount" value="{{.Form.Amount}}" inputmode="decimal">
+                    </div>
+                    <div class="field">
+                        <label for="mollie-description">Description</label>
+                        <input id="mollie-description" type="text" name="description" value="{{.Form.Description}}">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="mollie-redirect">Redirect URL</label>
+                    <input id="mollie-redirect" type="text" name="redirect_url" value="{{.Form.RedirectURL}}">
+                </div>
+                <button type="submit">Create payment</button>
+            </form>
+            {{template "integrations.run" .Mollie}}
+            <p class="hint">Live with <code>MOLLIE_KEY</code>.</p>
+        </article>
+
+        <article class="card provider-card" id="paypal">
+            <div class="provider-head">
+                <h3>PayPal</h3>
+                {{if index .Live "paypal"}}<span class="badge live">live</span>{{else}}<span class="badge dry">dry-run</span>{{end}}
+            </div>
+            <p class="summary">Create an Orders v2 order with the CAPTURE intent. The client first fetches an OAuth token, then creates the order.</p>
+            <form method="post" action="/payments#paypal">
+                {{csrfField}}
+                <input type="hidden" name="provider" value="paypal">
+                <div class="field">
+                    <label for="paypal-amount">Amount (USD)</label>
+                    <input id="paypal-amount" type="text" name="amount" value="{{.Form.Amount}}" inputmode="decimal">
+                </div>
+                <button type="submit">Create order</button>
+            </form>
+            {{template "integrations.run" .PayPal}}
+            <p class="hint">Live with <code>PAYPAL_SANDBOX_CLIENT_ID</code> and <code>PAYPAL_SANDBOX_CLIENT_SECRET</code>, or the live pair with <code>PAYPAL_MODE=live</code>.</p>
+        </article>
+
+        <article class="card provider-card" id="openai">
+            <div class="provider-head">
+                <h3>OpenAI</h3>
+                {{if index .Live "openai"}}<span class="badge live">live</span>{{else}}<span class="badge dry">dry-run</span>{{end}}
+            </div>
+            <p class="summary">A Responses API request. The key is checked when the client is first resolved, so the application boots without one.</p>
+            <form method="post" action="/payments#openai">
+                {{csrfField}}
+                <input type="hidden" name="provider" value="openai">
+                <div class="field">
+                    <label for="openai-model">Model</label>
+                    <input id="openai-model" type="text" name="model" value="{{.Form.Model}}">
+                </div>
+                <div class="field">
+                    <label for="openai-prompt">Input</label>
+                    <textarea id="openai-prompt" name="prompt">{{.Form.Prompt}}</textarea>
+                </div>
+                <button type="submit">Create response</button>
+            </form>
+            {{template "integrations.run" .OpenAI}}
+            <p class="hint">Live with <code>OPENAI_API_KEY</code>. A real call is billed to your account.</p>
+        </article>
+
+        <article class="card provider-card" id="geocoder">
+            <div class="provider-head">
+                <h3>Geocoder</h3>
+                {{if index .Live "geocoder"}}<span class="badge live">live</span>{{else}}<span class="badge dry">dry-run</span>{{end}}
+            </div>
+            <p class="summary">Geocode a place name or reverse geocode coordinates. In dry-run mode the Nominatim provider is pointed at the recorder.</p>
+            <form method="post" action="/payments#geocoder">
+                {{csrfField}}
+                <input type="hidden" name="provider" value="geocoder">
+                <div class="field">
+                    <label for="geo-query">Place or address</label>
+                    <input id="geo-query" type="text" name="query" value="{{.Form.Query}}">
+                </div>
+                <div class="row">
+                    <div class="field">
+                        <label for="geo-lat">Latitude</label>
+                        <input id="geo-lat" type="text" name="latitude" value="{{.Form.Latitude}}" inputmode="decimal">
+                    </div>
+                    <div class="field">
+                        <label for="geo-lon">Longitude</label>
+                        <input id="geo-lon" type="text" name="longitude" value="{{.Form.Longitude}}" inputmode="decimal">
+                    </div>
+                </div>
+                <button type="submit" name="mode" value="geocode">Geocode</button>
+                <button type="submit" name="mode" value="reverse" class="secondary button">Reverse geocode</button>
+            </form>
+            {{template "integrations.run" .Geocoder}}
+            <p class="hint">Live with <code>NOMINATIM_USER_AGENT</code> (public Nominatim) or one of <code>GOOGLE_MAPS_API_KEY</code>, <code>MAPBOX_ACCESS_TOKEN</code>, <code>OPENCAGE_API_KEY</code>, <code>HERE_API_KEY</code>, <code>BING_MAPS_API_KEY</code>.</p>
+        </article>
+    </div>
 {{end}}

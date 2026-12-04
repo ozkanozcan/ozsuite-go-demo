@@ -1,0 +1,31 @@
+{{with .}}
+    <div class="run" data-provider="{{.Provider}}">
+        {{if .Error}}
+            <div class="alert alert-error" role="alert">{{.Error}}</div>
+        {{else}}
+            <div class="alert alert-ok" role="status">
+                {{if .Live}}Sent for real with the credentials from <code>.env</code>.{{else}}Accepted by the dry-run recorder, nothing left this machine.{{end}}
+            </div>
+        {{end}}
+
+        {{if .Facts}}
+            <h4>Parsed result</h4>
+            <dl class="facts">
+                {{range .Facts}}<dt>{{.Label}}</dt><dd>{{.Value}}</dd>{{end}}
+            </dl>
+        {{end}}
+
+        {{range .Requests}}
+            <h4>Request sent</h4>
+            <p class="request-line"><span class="badge dry">dry-run</span> <code>{{.Method}} {{.Path}}{{if .Query}}?{{.Query}}{{end}}</code></p>
+            <details>
+                <summary>Headers (credentials redacted)</summary>
+                <pre>{{range .HeaderLines}}{{.}}
+{{end}}</pre>
+            </details>
+            {{if .Body}}<pre class="request-body">{{.PrettyBody}}</pre>{{end}}
+        {{else}}
+            {{if .Live}}<p class="muted">The recorder only captures dry-run calls, so a live call shows its parsed result only.</p>{{end}}
+        {{end}}
+    </div>
+{{end}}

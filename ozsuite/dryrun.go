@@ -81,6 +81,21 @@ func NewRecorder() *Recorder {
 		"netgsm":       {http.StatusOK, `{"code":"00","jobid":"DRYRUN","description":"queued"}`},
 		"iletimerkezi": {http.StatusOK, `{"response":{"status":{"code":200,"message":"OK"},"order":{"id":"1"}}}`},
 		"mutlucell":    {http.StatusOK, `$1#1.0`},
+		"mollie": {http.StatusCreated, `{"resource":"payment","id":"tr_DryRun123","mode":"test","status":"open",` +
+			`"amount":{"currency":"EUR","value":"10.00"},"description":"OzSuite demo payment",` +
+			`"redirectUrl":"http://localhost/payments","createdAt":"2026-01-01T00:00:00+00:00",` +
+			`"_links":{"checkout":{"href":"https://www.mollie.com/checkout/select-method/DryRun123","type":"text/html"}}}`},
+		"paypal": {http.StatusCreated, `{"id":"5O190127TN364715T","status":"PAYER_ACTION_REQUIRED","intent":"CAPTURE",` +
+			`"links":[{"href":"https://www.sandbox.paypal.com/checkoutnow?token=5O190127TN364715T","rel":"payer-action","method":"GET"}]}`},
+		"paypal/v1/oauth2/token": {http.StatusOK, `{"access_token":"A21AAdryrun","token_type":"Bearer","expires_in":32400,"app_id":"APP-DRYRUN","scope":"https://uri.paypal.com/services/payments/payment"}`},
+		"openai": {http.StatusOK, `{"id":"resp_dryrun","object":"response","created_at":1767225600,"status":"completed","model":"gpt-5",` +
+			`"output":[{"id":"msg_dryrun","type":"message","status":"completed","role":"assistant","content":[` +
+			`{"type":"output_text","text":"A short summary of the post, written by the dry-run recorder instead of a model.","annotations":[]}]}],` +
+			`"usage":{"input_tokens":12,"output_tokens":17,"total_tokens":29}}`},
+		"geocoder/search": {http.StatusOK, `[{"place_id":1,"lat":"41.0082376","lon":"28.9783589","display_name":"Istanbul, Marmara Region, Turkiye",` +
+			`"boundingbox":["40.8029","41.5951","28.5951","29.4551"],"address":{"city":"Istanbul","state":"Istanbul","country":"Turkiye","country_code":"tr"}}]`},
+		"geocoder/reverse": {http.StatusOK, `{"place_id":2,"lat":"41.0082","lon":"28.9784","display_name":"Sultanahmet, Fatih, Istanbul, Marmara Region, 34122, Turkiye",` +
+			`"address":{"suburb":"Sultanahmet","city":"Istanbul","state":"Istanbul","postcode":"34122","country":"Turkiye","country_code":"tr"}}`},
 	}}
 }
 
@@ -158,17 +173,32 @@ func (r *Recorder) serve(w http.ResponseWriter, req *http.Request) {
 	if len(r.exchanges) > 200 {
 		r.exchanges = r.exchanges[len(r.exchanges)-200:]
 	}
-	answer, ok := r.responses[provider]
+	answer := r.answerFor(provider, rest)
 	r.mu.Unlock()
 
-	if !ok {
-		answer = cannedResponse{http.StatusOK, `{}`}
-	}
 	if strings.HasPrefix(answer.body, "{") {
 		w.Header().Set("Content-Type", "application/json")
 	}
 	w.WriteHeader(answer.status)
 	_, _ = io.WriteString(w, answer.body)
+}
+
+// answerFor picks the canned answer of the most specific key: "provider/path",
+// then each shorter path prefix, then "provider". The caller holds the lock.
+func (r *Recorder) answerFor(provider, rest string) cannedResponse {
+	key := provider + "/" + rest
+	for {
+		if answer, ok := r.responses[key]; ok {
+			return answer
+		}
+		cut := strings.LastIndex(key, "/")
+		if cut < 0 {
+			break
+		}
+		key = key[:cut]
+	}
+
+	return cannedResponse{http.StatusOK, `{}`}
 }
 
 func redact(value string) string {

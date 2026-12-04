@@ -1,10 +1,14 @@
 package ozsuite
 
 import (
+	"slices"
+
+	"github.com/ozkanozcan/ozsuite-go/laravelgo/geocoder"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/iletimerkezi"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/mollie"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/mutlucell"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/netgsm"
+	"github.com/ozkanozcan/ozsuite-go/laravelgo/openai"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/paypal"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/sendgrid"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/telegram"
@@ -91,5 +95,31 @@ func (d *Demo) twilio(c *twilio.Config) {
 func (d *Demo) whatsapp(c *whatsapp.Config) {
 	if url, ok := d.dryRun("whatsapp", c.AccessToken != "" && c.PhoneNumberID != ""); ok {
 		c.AccessToken, c.PhoneNumberID, c.BaseURL = placeholder, "100000000000000", url
+	}
+}
+
+// openai points the client at the recorder under /v1, as the public API has it.
+// The package never fails at boot, so a missing key only needs a placeholder.
+func (d *Demo) openai(c *openai.Config) {
+	if url, ok := d.dryRun("openai", c.APIKey != ""); ok {
+		c.APIKey, c.BaseURL = "sk-"+placeholder, url+"/v1"
+	}
+}
+
+// geocoder asks only Nominatim, pointed at the recorder, unless a provider key
+// or NOMINATIM_USER_AGENT is set. Results are not cached, so every lookup shows
+// its request. With only NOMINATIM_USER_AGENT set, Nominatim is the only
+// provider instead of the package's Google Maps and GeoPlugin default chain.
+func (d *Demo) geocoder(c *geocoder.Config) {
+	keys := c.GoogleMapsAPIKey != "" || c.MapboxAccessToken != "" || c.OpenCageAPIKey != "" ||
+		c.HereAPIKey != "" || c.BingMapsAPIKey != ""
+	live := keys || c.NominatimUserAgent != ""
+	if live && !keys && slices.Equal(c.Providers, geocoder.DefaultProviders) {
+		c.Providers = []string{geocoder.ProviderNominatim}
+	}
+	if url, ok := d.dryRun("geocoder", live); ok {
+		c.Providers = []string{geocoder.ProviderNominatim}
+		c.NominatimURL, c.NominatimUserAgent, c.NominatimMinInterval = url, "OzSuiteDemo/1.0 (dry-run)", -1
+		c.Cache = false
 	}
 }
