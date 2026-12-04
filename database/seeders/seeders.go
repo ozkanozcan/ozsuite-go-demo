@@ -85,6 +85,10 @@ func blog(ctx context.Context) error {
 			CreatedAt:  created,
 			UpdatedAt:  created,
 		}
+		if i == 0 {
+			// The Blog page sanitizes the body with the purify view function.
+			post.Body += `<script>alert("not sanitized")</script><img src="x" onerror="alert(1)">`
+		}
 		if i >= 20 && i <= 21 {
 			post.Status = "draft"
 		} else {
