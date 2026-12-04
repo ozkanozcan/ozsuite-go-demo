@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"maps"
 	"net/http"
-	"net/netip"
+	"net/url"
 	"slices"
 	"strings"
 	"time"
@@ -21,6 +21,7 @@ import (
 
 	"go.laravel.com/config"
 
+	cfcore "github.com/ozkanozcan/ozsuite-go/cloudflare"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/cloudflare"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/disposableemail"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/geoip"
@@ -112,11 +113,18 @@ func IsPublic(ctx context.Context) (public bool) {
 
 // registerPublic installs the protections of the public demo.
 func (d *Demo) registerPublic(app *laravel.Registrar) {
+	proxies := app.Env().List("DEMO_TRUSTED_PROXIES")
+	if len(proxies) == 0 {
+		proxies = DefaultTrustedProxies()
+	}
 	app.Middleware(func(m *laravel.Middleware) {
-		// Fly's proxy is the only way in and sets X-Forwarded-Proto, so the
-		// scheme and the generated URLs are right. The rate limits do not
-		// count by r.IP(): see clientIP.
-		m.Proxies = []string{"*"}
+		// On Laravel Cloud the framework trusts every proxy ("*"), and with
+		// every hop trusted r.IP() is the first X-Forwarded-For entry, which
+		// a client may write itself. Trusting only the proxies in front of
+		// the application makes r.IP() the last address no trusted proxy
+		// added: the one Cloudflare's edge appended for the connection it
+		// accepted. The rate limits count by it.
+		m.Proxies = proxies
 		m.Global.Prepend(publicGuard{graphQL: app.Env().String("LIGHTHOUSE_ROUTE_URI", "/graphql")})
 	})
 	app.Web(func(route *routing.Router, _ *config.Config) {
@@ -167,7 +175,7 @@ func (g publicGuard) guard(r *web.Request, next web.Next) *web.Response {
 	r.Body = http.MaxBytesReader(nil, r.Body, limit)
 	r.SetLimits(web.Limits{Body: MaxBody, Uploads: MaxUpload, Fields: MaxFields, Files: 1})
 
-	key := clientIP(r)
+	key := "ip:" + r.IP()
 	throttles := []middleware.Throttle{throttle("public-all", key, AllLimits)}
 	switch {
 	case !isRead(r.Method):
@@ -203,16 +211,38 @@ func isHeavy(path string) bool {
 	return false
 }
 
-// clientIP is the address the rate limits count by: Fly-Client-IP, which Fly's
-// proxy sets to the address that connected to it, else the request's address.
-// X-Forwarded-For is not used: Fly adds to the list a client sends, so its
-// first entry is whatever the client claims.
-func clientIP(r *web.Request) string {
-	if addr, err := netip.ParseAddr(strings.TrimSpace(r.Header.Get("Fly-Client-IP"))); err == nil {
-		return "ip:" + addr.Unmap().String()
+// DefaultTrustedProxies are the proxies the public demo trusts for the
+// X-Forwarded-* headers when DEMO_TRUSTED_PROXIES is empty: the private and
+// loopback networks of the platform's own proxies, and Cloudflare's edge,
+// which Laravel Cloud puts in front of every application.
+func DefaultTrustedProxies() []string {
+	private := []string{
+		"127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10", "169.254.0.0/16",
+		"::1/128", "fc00::/7", "fe80::/10",
 	}
 
-	return "ip:" + r.IP()
+	return slices.Concat(private, cfcore.BundledIPv4, cfcore.BundledIPv6)
+}
+
+// trustedHosts is the host list of DEMO_HOSTS: the host of APP_URL and its
+// subdomains, plus each listed host (an exact host, "*.example.com" or "*").
+// It returns nil when DEMO_HOSTS is empty, which keeps the framework's
+// default of APP_URL's host and its subdomains.
+func trustedHosts(appURL string, extra []string) []string {
+	if len(extra) == 0 {
+		return nil
+	}
+	var hosts []string
+	if u, err := url.Parse(appURL); err == nil && u.Hostname() != "" {
+		hosts = append(hosts, u.Hostname(), "*."+u.Hostname())
+	}
+	for _, h := range extra {
+		if h = strings.ToLower(strings.TrimSpace(h)); h != "" {
+			hosts = append(hosts, h)
+		}
+	}
+
+	return hosts
 }
 
 // ContentSecurityPolicy fits the demo: its own scripts and styles, inline

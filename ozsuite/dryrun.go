@@ -13,6 +13,7 @@ import (
 	"time"
 
 	laravel "go.laravel.com"
+	"go.laravel.com/middleware"
 )
 
 // Exchange is one HTTP request that a package sent to the dry-run recorder
@@ -247,6 +248,11 @@ func DemoFrom(ctx context.Context) *Demo { return laravel.ServicesOf[*Demo](ctx)
 func (d *Demo) Register(app *laravel.Registrar) error {
 	d.public = app.Env().Bool("DEMO_PUBLIC", false)
 	app.Services(d)
+	// The application answers on the host of APP_URL and the hosts of
+	// DEMO_HOSTS, such as the platform's domain next to a custom one.
+	if hosts := trustedHosts(app.Config().App.URL, app.Env().List("DEMO_HOSTS")); hosts != nil {
+		app.Middleware(func(m *laravel.Middleware) { m.Replace(middleware.TrustHosts{Hosts: hosts}) })
+	}
 	if d.public {
 		d.registerPublic(app)
 	}
