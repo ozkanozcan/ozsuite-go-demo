@@ -3,7 +3,7 @@ package home
 import (
 	"go.laravel.com/web"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/ozsuite"
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
 )
 
 type page struct {

@@ -12,9 +12,9 @@ import (
 	"go.laravel.com/laraveltest"
 	"go.laravel.com/model"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/blog"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/models"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/tests"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/blog"
+	"github.com/ozkanozcan/ozsuite-go-demo/models"
+	"github.com/ozkanozcan/ozsuite-go-demo/tests"
 )
 
 // blogClient builds the app with the users and the blog seeded.

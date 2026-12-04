@@ -3,10 +3,10 @@ package routes
 import (
 	"go.laravel.com/routing"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/developer"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/excel"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/insights"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/redirects"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/developer"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/excel"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/insights"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/redirects"
 )
 
 func dataRoutes(route *routing.Router) {

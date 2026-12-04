@@ -6,8 +6,8 @@ import (
 	"go.laravel.com/model"
 	"go.laravel.com/web"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/blog"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/models"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/blog"
+	"github.com/ozkanozcan/ozsuite-go-demo/models"
 )
 
 // Node is one row of the tree.

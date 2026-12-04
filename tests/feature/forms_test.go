@@ -7,10 +7,10 @@ import (
 
 	"go.laravel.com/laraveltest"
 
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
+	"github.com/ozkanozcan/ozsuite-go-demo/tests"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/captcha"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/holidays"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/ozsuite"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/tests"
 )
 
 func TestAddressAcceptsADistrictOfTheProvince(t *testing.T) {

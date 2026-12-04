@@ -3,7 +3,7 @@ package main
 import (
 	laravel "go.laravel.com"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/bootstrap"
+	"github.com/ozkanozcan/ozsuite-go-demo/bootstrap"
 )
 
 func main() {

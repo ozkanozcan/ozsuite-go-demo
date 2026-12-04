@@ -10,7 +10,7 @@ import (
 
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/nestedset"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/models"
+	"github.com/ozkanozcan/ozsuite-go-demo/models"
 )
 
 var All = []laravel.Seeder{

@@ -12,7 +12,7 @@ import (
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/laratrust"
 	"go.laravel.com/model"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/models"
+	"github.com/ozkanozcan/ozsuite-go-demo/models"
 )
 
 // UserKind is the model kind of a user in both packages' tables.

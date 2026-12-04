@@ -4,10 +4,10 @@ import (
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/localization"
 	"go.laravel.com/routing"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/categories"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/posts"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/search"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/ozsuite"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/categories"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/posts"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/search"
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
 )
 
 // blogRoutes registers the blog once per locale: /posts for the hidden default

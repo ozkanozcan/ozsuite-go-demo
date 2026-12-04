@@ -6,10 +6,10 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/access"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/access/policy"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/graphql"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/visitor"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/access"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/access/policy"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/graphql"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/visitor"
 )
 
 func peopleRoutes(route *routing.Router) {

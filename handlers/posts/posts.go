@@ -18,8 +18,8 @@ import (
 	"go.laravel.com/pagination"
 	"go.laravel.com/web"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/blog"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/models"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/blog"
+	"github.com/ozkanozcan/ozsuite-go-demo/models"
 )
 
 const perPage = 8

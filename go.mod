@@ -1,4 +1,4 @@
-module github.com/ozkanozcan/ozsuite-laravel-go-demo
+module github.com/ozkanozcan/ozsuite-go-demo
 
 go 1.27
 
@@ -6,6 +6,7 @@ ignore ./node_modules
 
 require (
 	github.com/ozkanozcan/ozsuite-go/cloudflare v0.1.0
+	github.com/ozkanozcan/ozsuite-go/holidays v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/agent v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/avatar v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/barcode v0.2.0
@@ -51,6 +52,8 @@ require (
 	github.com/ozkanozcan/ozsuite-go/laravelgo/whatsapp v0.2.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/xssprotection v0.1.0
 	github.com/ozkanozcan/ozsuite-go/lighthouse v0.1.0
+	github.com/ozkanozcan/ozsuite-go/qrcode v0.1.0
+	github.com/ozkanozcan/ozsuite-go/turkiye v0.1.0
 	go.laravel.com v0.1.2
 )
 
@@ -91,7 +94,6 @@ require (
 	github.com/ozkanozcan/ozsuite-go/geocoder v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/geoip v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/hashids v0.1.0 // indirect
-	github.com/ozkanozcan/ozsuite-go/holidays v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/iletimerkezi v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/laratrust v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/localization v0.1.0 // indirect
@@ -106,7 +108,6 @@ require (
 	github.com/ozkanozcan/ozsuite-go/openai v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/paypal v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/purifier v0.1.0 // indirect
-	github.com/ozkanozcan/ozsuite-go/qrcode v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/querycache v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/redirects v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/revisionable v0.1.0 // indirect
@@ -115,7 +116,6 @@ require (
 	github.com/ozkanozcan/ozsuite-go/slug v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/telegram v0.2.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/trend v0.1.0 // indirect
-	github.com/ozkanozcan/ozsuite-go/turkiye v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/twilio v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/whatsapp v0.2.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/xssprotection v0.1.0 // indirect

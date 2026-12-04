@@ -5,8 +5,8 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/captcha"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/ozsuite"
 )
 
 // imageCaptchaForm carries the text the visitor read from the captcha image.

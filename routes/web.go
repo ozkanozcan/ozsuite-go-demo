@@ -7,7 +7,7 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/home"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/home"
 )
 
 func Web(route *routing.Router, cfg *config.Config) {

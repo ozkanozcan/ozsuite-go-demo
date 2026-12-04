@@ -13,7 +13,7 @@ import (
 
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/redirects"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/ozsuite"
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
 )
 
 type page struct {

@@ -15,7 +15,7 @@ import (
 	"go.laravel.com/model"
 	"go.laravel.com/web"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/models"
+	"github.com/ozkanozcan/ozsuite-go-demo/models"
 )
 
 // Page is the data of the visitor view.

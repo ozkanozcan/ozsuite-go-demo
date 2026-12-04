@@ -8,16 +8,16 @@ import (
 	"go.laravel.com/db/sqlite"
 	"go.laravel.com/web"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/commands"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/database/migrations"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/database/schema"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/database/seeders"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/jobs"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/models"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/ozsuite"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/resources"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/routes"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/services"
+	"github.com/ozkanozcan/ozsuite-go-demo/commands"
+	"github.com/ozkanozcan/ozsuite-go-demo/database/migrations"
+	"github.com/ozkanozcan/ozsuite-go-demo/database/schema"
+	"github.com/ozkanozcan/ozsuite-go-demo/database/seeders"
+	"github.com/ozkanozcan/ozsuite-go-demo/jobs"
+	"github.com/ozkanozcan/ozsuite-go-demo/models"
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
+	"github.com/ozkanozcan/ozsuite-go-demo/resources"
+	"github.com/ozkanozcan/ozsuite-go-demo/routes"
+	"github.com/ozkanozcan/ozsuite-go-demo/services"
 )
 
 func Options() laravel.Options {

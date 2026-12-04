@@ -15,7 +15,7 @@ import (
 
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/fastexcel"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/models"
+	"github.com/ozkanozcan/ozsuite-go-demo/models"
 )
 
 // previewRows is how many imported rows the page prints; the import itself

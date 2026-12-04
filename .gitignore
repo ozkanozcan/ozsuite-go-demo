@@ -1,5 +1,5 @@
 /app
-/ozsuite-laravel-go-demo
+/ozsuite-go-demo
 .env
 /storage/app/*.sqlite
 /storage/app/*.sqlite-*

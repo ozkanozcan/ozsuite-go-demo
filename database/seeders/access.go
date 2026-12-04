@@ -3,7 +3,7 @@ package seeders
 import (
 	"context"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/access/policy"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/access/policy"
 )
 
 // access seeds the roles, permissions and abilities of the Access page for the

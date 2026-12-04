@@ -7,9 +7,9 @@ package validation
 import (
 	"go.laravel.com/web"
 
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/captcha"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/disposableemail"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/ozsuite"
 )
 
 // page is the data of the validation view. A result is set only on the page

@@ -16,8 +16,8 @@ import (
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/revisionable"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/slug"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/blog"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/models"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/blog"
+	"github.com/ozkanozcan/ozsuite-go-demo/models"
 )
 
 // blogLocalization is shared with routes/blog.go, which registers the blog

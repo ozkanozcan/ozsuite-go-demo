@@ -10,7 +10,7 @@ import (
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/lighthouse"
 	"go.laravel.com/web"
 
-	graphqlschema "github.com/ozkanozcan/ozsuite-laravel-go-demo/resources/graphql"
+	graphqlschema "github.com/ozkanozcan/ozsuite-go-demo/resources/graphql"
 )
 
 // Example is a query, run against the endpoint on the server.

@@ -7,7 +7,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/ozsuite"
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
 )
 
 // Fact is one labelled value of a parsed result.

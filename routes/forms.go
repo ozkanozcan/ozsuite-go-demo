@@ -5,11 +5,11 @@ import (
 
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/xssprotection"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/address"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/calendar"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/codes"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/districts"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/validation"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/address"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/calendar"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/codes"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/districts"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/validation"
 )
 
 func formsRoutes(route *routing.Router) {

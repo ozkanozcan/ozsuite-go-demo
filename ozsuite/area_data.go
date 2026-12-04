@@ -16,7 +16,7 @@ import (
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/seedgen"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/trend"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/models"
+	"github.com/ozkanozcan/ozsuite-go-demo/models"
 )
 
 // adminEmail is the one account that may open the log viewer outside the

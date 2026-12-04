@@ -16,11 +16,11 @@ import (
 	"go.laravel.com/laraveltest"
 	"go.laravel.com/model"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/access"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/access/policy"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/visitor"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/models"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/tests"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/access"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/access/policy"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/visitor"
+	"github.com/ozkanozcan/ozsuite-go-demo/models"
+	"github.com/ozkanozcan/ozsuite-go-demo/tests"
 )
 
 const (

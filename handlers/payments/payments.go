@@ -13,8 +13,8 @@ import (
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/openai"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/paypal"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/integrations"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/ozsuite"
+	"github.com/ozkanozcan/ozsuite-go-demo/integrations"
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
 )
 
 // form is the posted input of every card. A field the visitor left empty

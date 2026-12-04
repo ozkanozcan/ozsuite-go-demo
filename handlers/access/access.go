@@ -11,8 +11,8 @@ import (
 	"go.laravel.com/model"
 	"go.laravel.com/web"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/access/policy"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/models"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/access/policy"
+	"github.com/ozkanozcan/ozsuite-go-demo/models"
 )
 
 // Row is one user of the matrix: roles and ability answers of both packages,

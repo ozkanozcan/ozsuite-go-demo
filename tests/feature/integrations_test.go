@@ -10,8 +10,8 @@ import (
 
 	"go.laravel.com/laraveltest"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/ozsuite"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/tests"
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
+	"github.com/ozkanozcan/ozsuite-go-demo/tests"
 )
 
 // credentials lists every variable that makes a provider live. The tests clear

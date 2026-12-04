@@ -15,9 +15,9 @@ import (
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/logfake"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/redirects"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/handlers/insights"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/ozsuite"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/tests"
+	"github.com/ozkanozcan/ozsuite-go-demo/handlers/insights"
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
+	"github.com/ozkanozcan/ozsuite-go-demo/tests"
 )
 
 // The seeded posts are two per month of 2026. The views of post i are

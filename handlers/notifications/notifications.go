@@ -12,9 +12,9 @@ import (
 
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/sendgrid"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/integrations"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/notifications"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/ozsuite"
+	"github.com/ozkanozcan/ozsuite-go-demo/integrations"
+	"github.com/ozkanozcan/ozsuite-go-demo/notifications"
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
 )
 
 // channel is one row of the status table and one option of the select.

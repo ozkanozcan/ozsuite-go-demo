@@ -11,7 +11,7 @@ import (
 
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/trend"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/models"
+	"github.com/ozkanozcan/ozsuite-go-demo/models"
 )
 
 // seededYear is the year the demo posts are spread over.

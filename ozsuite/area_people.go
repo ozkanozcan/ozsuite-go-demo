@@ -21,8 +21,8 @@ import (
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/lighthouse"
 	lhcore "github.com/ozkanozcan/ozsuite-go/lighthouse"
 
-	geoipdata "github.com/ozkanozcan/ozsuite-laravel-go-demo/resources/geoip"
-	graphqlschema "github.com/ozkanozcan/ozsuite-laravel-go-demo/resources/graphql"
+	geoipdata "github.com/ozkanozcan/ozsuite-go-demo/resources/geoip"
+	graphqlschema "github.com/ozkanozcan/ozsuite-go-demo/resources/graphql"
 )
 
 // The defaults of the settings the demo replaces when the .env does not set them.

@@ -5,7 +5,7 @@ import (
 
 	"go.laravel.com/laraveltest"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/bootstrap"
+	"github.com/ozkanozcan/ozsuite-go-demo/bootstrap"
 )
 
 func New(t testing.TB, with ...laraveltest.Option) *laraveltest.Client {

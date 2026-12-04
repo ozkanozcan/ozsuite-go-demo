@@ -3,8 +3,8 @@ package feature_test
 import (
 	"testing"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/ozsuite"
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/tests"
+	"github.com/ozkanozcan/ozsuite-go-demo/ozsuite"
+	"github.com/ozkanozcan/ozsuite-go-demo/tests"
 )
 
 func TestTheCatalogListsEveryPackage(t *testing.T) {

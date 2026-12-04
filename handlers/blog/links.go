@@ -11,7 +11,7 @@ import (
 	"go.laravel.com/urls"
 	"go.laravel.com/web"
 
-	"github.com/ozkanozcan/ozsuite-laravel-go-demo/models"
+	"github.com/ozkanozcan/ozsuite-go-demo/models"
 )
 
 // Locale returns the locale of the request: en without a prefix, else the
