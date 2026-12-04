@@ -2,7 +2,156 @@
 
 {{define "title"}}Validation{{end}}
 
+{{define "head"}}
+    <link rel="stylesheet" href="/css/forms.css">
+    {{if .Turnstile.Live}}{{captchaScript}}{{end}}
+{{end}}
+
 {{define "content"}}
     <h1>Validation</h1>
-    <p class="lead">This page is being built.</p>
+    <p class="lead">
+        Five forms, each posting to its own route. Rules run through the framework's validation: a failed form goes
+        back with its errors next to the fields, a passed one answers with a result panel.
+    </p>
+    <div class="uses">
+        <span class="tag">captcha</span>
+        <span class="tag">disposableemail</span>
+        <span class="tag">purifier</span>
+        <span class="tag">xssprotection</span>
+    </div>
+
+    <div class="grid grid-2">
+        <form class="card" method="POST" action="/validation/image-captcha" id="image-captcha">
+            {{csrfField}}
+            <h2>Image captcha</h2>
+            <p class="muted">The image comes from the package's own route <code>/captcha/default</code>. The answer is kept in the session and works once.</p>
+            {{if .ImageCaptchaOK}}<div class="alert alert-ok" role="status">The captcha answer was right.</div>{{end}}
+            <div class="field">
+                <img src="{{captchaSrc "default"}}" alt="Captcha image" width="120" height="36">
+                <label for="captcha">Text in the image</label>
+                <input type="text" id="captcha" name="captcha" autocomplete="off"{{with error "captcha"}} class="invalid"{{end}}>
+                {{with error "captcha"}}<p class="error-text">{{.}}</p>{{end}}
+            </div>
+            <button type="submit">Check</button>
+            <pre class="result-title">rule.Field(&amp;f.Captcha, captcha.ImageRule{})</pre>
+        </form>
+
+        <form class="card" method="POST" action="/validation/turnstile" id="turnstile">
+            {{csrfField}}
+            <h2>Remote captcha (Turnstile)</h2>
+            {{if .Turnstile.Live}}
+                <p class="muted">Real keys are set: the widget below is Cloudflare's, and the token is verified against Cloudflare.</p>
+                <div class="field">
+                    {{captchaWidget}}
+                    {{with error "cf-turnstile-response"}}<p class="error-text">{{.}}</p>{{end}}
+                </div>
+            {{else}}
+                <p class="muted">
+                    No keys are set, so the app uses Cloudflare's documented test keys and does not load the widget script.
+                    Post a test token instead: the siteverify call goes to the local dry-run recorder.
+                </p>
+                <div class="field">
+                    <label for="cf-turnstile-response">Token</label>
+                    <input type="text" id="cf-turnstile-response" name="cf-turnstile-response" value="{{old "cf-turnstile-response" .Turnstile.TestToken}}"{{with error "cf-turnstile-response"}} class="invalid"{{end}}>
+                    {{with error "cf-turnstile-response"}}<p class="error-text">{{.}}</p>{{end}}
+                    <span class="hint">Empty the field to see the missing token error.</span>
+                </div>
+            {{end}}
+            {{if .Turnstile.Passed}}<div class="alert alert-ok" role="status">The token was verified server side.</div>{{end}}
+            <button type="submit">Verify</button>
+            <pre class="result-title">rule.Field(&amp;f.Token, captcha.Rule{})</pre>
+
+            {{with .Turnstile.Exchange}}
+                <h3>Recorded siteverify request <span class="badge dry">dry run</span></h3>
+                <dl class="facts">
+                    <dt>Request</dt><dd><code>{{.Method}} {{.Path}}</code></dd>
+                </dl>
+                <pre>{{range .HeaderLines}}{{.}}
+{{end}}
+{{.Body}}</pre>
+                <p class="muted">Nothing left this machine: the recorder answers success, like Cloudflare does for the test secret.</p>
+            {{end}}
+        </form>
+
+        <form class="card" method="POST" action="/validation/email" id="email">
+            {{csrfField}}
+            <h2>Disposable email</h2>
+            <p class="muted">The bundled list holds {{.Email.Domains}} disposable domains. Try <code>jo@mailinator.com</code> (rejected) and <code>jo@gmail.com</code> (accepted).</p>
+            {{if .Email.Accepted}}<div class="alert alert-ok" role="status"><code>{{.Email.Accepted}}</code> is accepted.</div>{{end}}
+            <div class="field">
+                <label for="email-input">Email address</label>
+                <input type="text" id="email-input" name="email" value="{{old "email"}}"{{with error "email"}} class="invalid"{{end}}>
+                {{with error "email"}}<p class="error-text">{{.}}</p>{{end}}
+            </div>
+            <button type="submit">Validate</button>
+            <pre class="result-title">rule.Field(&amp;f.Email, rule.Required, rule.Email, disposableemail.Indisposable{})</pre>
+        </form>
+
+        <form class="card" method="POST" action="/validation/xss" id="xss">
+            {{csrfField}}
+            <h2>XSS protection middleware</h2>
+            <p class="muted">
+                The first button posts to <code>/validation/xss</code>, a route with the <code>xssprotection.CleanInput</code>
+                middleware. The second posts the same handler without it.
+            </p>
+            <div class="field">
+                <label for="comment">Comment</label>
+                <textarea id="comment" name="comment">{{.XSS.Sample}}</textarea>
+            </div>
+            <div class="actions">
+                <button type="submit">With the middleware</button>
+                <button type="submit" class="secondary" formaction="/validation/xss-off">Without it</button>
+            </div>
+            {{with .XSS.Result}}
+                <h3 class="result-title">{{if .Protected}}Handler received, with the middleware{{else}}Handler received, no middleware{{end}}</h3>
+                <pre>{{if .Received}}{{.Received}}{{else}}(empty){{end}}</pre>
+                {{if .Protected}}
+                    <p class="muted">A malicious value becomes empty (<code>XSS_PROTECTION_COMPLETELY_REPLACE</code>), so the handler never sees the script.</p>
+                {{else}}
+                    <p class="muted">
+                        <code>xssprotection.Clean</code> would make this {{if .Cleaned}}<code>{{.Cleaned}}</code>{{else}}empty{{end}}
+                        and reports it as {{if .Malicious}}malicious{{else}}clean{{end}}.
+                    </p>
+                {{end}}
+            {{end}}
+        </form>
+    </div>
+
+    <form class="card" method="POST" action="/validation/purify" id="purify">
+        {{csrfField}}
+        <h2>HTML purifier</h2>
+        <p class="muted">The <code>html</code> field is cleaned with a named profile. The display name only has to be free of markup (<code>purifier.NoHTML</code>).</p>
+        <div class="row">
+            <div class="field">
+                <label for="html">Untrusted HTML</label>
+                <textarea id="html" name="html" class="mono{{if error "html"}} invalid{{end}}">{{old "html" "<p onclick=\"steal()\">Hello <b>world</b></p><script>alert(1)</script><a href=\"javascript:alert(2)\">link</a>"}}</textarea>
+                {{with error "html"}}<p class="error-text">{{.}}</p>{{end}}
+            </div>
+            <div>
+                <div class="field">
+                    <label for="profile">Profile</label>
+                    <select id="profile" name="profile">
+                        {{range .Purify.Profiles}}<option value="{{.}}"{{if selected "profile" . "default"}} selected{{end}}>{{.}}</option>{{end}}
+                    </select>
+                    {{with error "profile"}}<p class="error-text">{{.}}</p>{{end}}
+                </div>
+                <div class="field">
+                    <label for="display_name">Display name (optional)</label>
+                    <input type="text" id="display_name" name="display_name" value="{{old "display_name"}}"{{with error "display_name"}} class="invalid"{{end}}>
+                    {{with error "display_name"}}<p class="error-text">{{.}}</p>{{end}}
+                    <span class="hint">Try <code>&lt;b&gt;Jo&lt;/b&gt;</code>.</span>
+                </div>
+            </div>
+        </div>
+        <button type="submit">Purify</button>
+
+        {{with .Purify.Result}}
+            <div class="grid grid-2 result-title">
+                <div><h3>HTML before</h3><pre>{{.Before}}</pre></div>
+                <div><h3>HTML after, profile <code>{{.Profile}}</code></h3><pre>{{.After}}</pre></div>
+            </div>
+            <h3>Rendered with the <code>purify</code> view function</h3>
+            <div class="rendered">{{purify .Before .Profile}}</div>
+        {{end}}
+    </form>
 {{end}}
