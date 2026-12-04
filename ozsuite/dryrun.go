@@ -228,6 +228,8 @@ type Demo struct {
 	// public is DEMO_PUBLIC: the application is open to strangers, see
 	// public.go.
 	public bool
+	// base is the canonical base URL, see canonicalBase.
+	base string
 }
 
 // Live reports whether provider was configured from .env, so a page may
@@ -247,6 +249,7 @@ func DemoFrom(ctx context.Context) *Demo { return laravel.ServicesOf[*Demo](ctx)
 // package, so the configure functions of the other packages see the mode.
 func (d *Demo) Register(app *laravel.Registrar) error {
 	d.public = app.Env().Bool("DEMO_PUBLIC", false)
+	d.base = canonicalBase(d.public, app.Config().App.URL, app.Env().List("DEMO_HOSTS"))
 	app.Services(d)
 	// The application answers on the host of APP_URL and the hosts of
 	// DEMO_HOSTS, such as the platform's domain next to a custom one.

@@ -38,8 +38,9 @@ import (
 //     queries, and the inputs and rows of the forms (see OnPublic);
 //   - rate limits every state-changing request, the expensive GET routes and
 //     all requests together;
-//   - adds noindex and security headers to every response and a robots.txt
-//     that disallows everything;
+//   - adds security headers to every response, and noindex to everything but
+//     the home page and the pages of the navigation on the canonical host
+//     (see seo.go), with a robots.txt, a sitemap.xml and an llms.txt;
 //   - resets the database and the in-memory demo state every ResetEvery.
 
 // PublicBanner is the notice every page shows in the public demo.
@@ -113,6 +114,7 @@ func IsPublic(ctx context.Context) (public bool) {
 
 // registerPublic installs the protections of the public demo.
 func (d *Demo) registerPublic(app *laravel.Registrar) {
+	graphQL := app.Env().String("LIGHTHOUSE_ROUTE_URI", "/graphql")
 	proxies := app.Env().List("DEMO_TRUSTED_PROXIES")
 	if len(proxies) == 0 {
 		proxies = DefaultTrustedProxies()
@@ -125,10 +127,12 @@ func (d *Demo) registerPublic(app *laravel.Registrar) {
 		// added: the one Cloudflare's edge appended for the connection it
 		// accepted. The rate limits count by it.
 		m.Proxies = proxies
-		m.Global.Prepend(publicGuard{graphQL: app.Env().String("LIGHTHOUSE_ROUTE_URI", "/graphql")})
+		m.Global.Prepend(publicGuard{demo: d, graphQL: graphQL})
 	})
 	app.Web(func(route *routing.Router, _ *config.Config) {
-		route.Get("/robots.txt", robots)
+		route.Get("/robots.txt", d.robots(graphQL))
+		route.Get("/sitemap.xml", d.sitemap)
+		route.Get("/llms.txt", d.llms)
 	})
 	app.Ticks(laravel.Tick{
 		Name:  "ozsuite-public-demo-reset",
@@ -138,19 +142,16 @@ func (d *Demo) registerPublic(app *laravel.Registrar) {
 	})
 }
 
-func robots(*web.Request) *web.Response {
-	return web.Text("User-agent: *\nDisallow: /\n")
-}
-
 // publicGuard is the global middleware of the public demo. It runs first, so
 // its headers reach every response, the 429 and 413 answers included.
 type publicGuard struct {
+	demo    *Demo
 	graphQL string
 }
 
 func (g publicGuard) Handle(r *web.Request, next web.Next) *web.Response {
 	res := g.guard(r, next)
-	securityHeaders(r, res)
+	g.demo.securityHeaders(r, res)
 
 	return res
 }
@@ -252,7 +253,7 @@ const ContentSecurityPolicy = "default-src 'self'; script-src 'self'; style-src 
 	"img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; " +
 	"form-action 'self'; frame-ancestors 'none'"
 
-func securityHeaders(r *web.Request, res *web.Response) {
+func (d *Demo) securityHeaders(r *web.Request, res *web.Response) {
 	if res == nil {
 		return
 	}
@@ -261,7 +262,9 @@ func securityHeaders(r *web.Request, res *web.Response) {
 		h = http.Header{}
 		res.Header = h
 	}
-	h.Set("X-Robots-Tag", "noindex, nofollow")
+	if d.noIndex(r, res) {
+		h.Set("X-Robots-Tag", "noindex, follow")
+	}
 	h.Set("X-Content-Type-Options", "nosniff")
 	h.Set("X-Frame-Options", "DENY")
 	h.Set("Referrer-Policy", "strict-origin-when-cross-origin")

@@ -3,8 +3,23 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{block "title" .}}OzSuite demo{{end}} · OzSuite for Laravel Go</title>
-        <meta name="description" content="A showcase application for the OzSuite community packages for Laravel Go.">
+        {{$seo := seo (shared "path")}}
+        <title>{{block "fulltitle" .}}{{block "title" .}}OzSuite demo{{end}} · OzSuite for Laravel Go{{end}}</title>
+        <meta name="description" content="{{$seo.Description}}">
+        <link rel="canonical" href="{{$seo.Canonical}}">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="{{$seo.SiteName}}">
+        <meta property="og:title" content="{{template "fulltitle" .}}">
+        <meta property="og:description" content="{{$seo.Description}}">
+        <meta property="og:url" content="{{$seo.Canonical}}">
+        <meta property="og:image" content="{{$seo.Image}}">
+        <meta property="og:image:width" content="{{$seo.ImageWidth}}">
+        <meta property="og:image:height" content="{{$seo.ImageHeight}}">
+        <meta property="og:image:alt" content="{{$seo.ImageAlt}}">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{template "fulltitle" .}}">
+        <meta name="twitter:description" content="{{$seo.Description}}">
+        <meta name="twitter:image" content="{{$seo.Image}}">
         <link rel="icon" href="/favicon.ico">
         <link rel="stylesheet" href="/css/app.css?v={{assetVersion}}">
         {{breadcrumbsJsonLd}}

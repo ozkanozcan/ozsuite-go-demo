@@ -111,8 +111,12 @@ The demo runs publicly at <https://godemo.ozkanozcan.com>. It is the same applic
   requests a minute and 300 requests a minute in all. A client is its address as the framework resolves it
   (`r.IP()`): the demo trusts only private networks and Cloudflare's ranges as proxies, so a client cannot choose
   its address with an `X-Forwarded-For` header.
-- Every response carries `X-Robots-Tag: noindex, nofollow`, a Content-Security-Policy and the usual security
-  headers; `/robots.txt` disallows everything; every page shows a banner.
+- Every response carries a Content-Security-Policy and the usual security headers, and every page shows a banner.
+- Search engines may index the home page and the pages of the top navigation, on the canonical host only: the
+  first entry of `DEMO_HOSTS` (otherwise `APP_URL`). Every other response, such as another host, a post, an
+  image, an error or a form result, carries `X-Robots-Tag: noindex, follow`. `/robots.txt` allows the canonical
+  host except the GraphQL endpoint and disallows everything on other hosts; `/sitemap.xml` and `/llms.txt` list
+  the pages. Every page has a canonical link and Open Graph and Twitter tags; the home page also has JSON-LD.
 - The SQLite database lives on the instance's ephemeral disk. `demo:start` migrates it fresh, seeds it and starts
   the server on every start, including a wake from scale to zero, and the server resets it in process every 6
   hours.
@@ -144,7 +148,7 @@ MAIL_MAILER=log
 ```
 
 `DEMO_HOSTS` lists the hosts the application answers next to the host of `APP_URL`, comma separated (an entry may
-be `*.example.com`). `DEMO_TRUSTED_PROXIES` replaces the proxies the public demo trusts, if the platform's ever
+be `*.example.com`); the first entry is the canonical host, so keep the custom domain first. `DEMO_TRUSTED_PROXIES` replaces the proxies the public demo trusts, if the platform's ever
 change. The application key comes from Cloud and is never in the repository. The health route `/up` answers
 before the host check, the rate limits and any database query.
 

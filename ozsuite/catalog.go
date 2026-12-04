@@ -20,6 +20,8 @@ func (p Package) DocsURL() string { return "https://pkg.go.dev/" + p.Module() }
 type Page struct {
 	Title string
 	Path  string
+	// Description is the meta description of the page, 110 to 155 characters.
+	Description string
 }
 
 // PageGroup is one menu of the navigation.
@@ -31,28 +33,28 @@ type PageGroup struct {
 // PageGroups is the navigation, in menu order.
 var PageGroups = []PageGroup{
 	{Title: "Forms", Pages: []Page{
-		{"Address", "/address"},
-		{"Validation", "/validation"},
-		{"Codes", "/codes"},
-		{"Calendar", "/calendar"},
+		{"Address", "/address", "Turkish address form with cascading province and district selects, postal codes and validation rules, built on the turkiye package."},
+		{"Validation", "/validation", "Validation rules for Laravel Go: image captcha, disposable email blocking, HTML purifier and XSS protection, each with a live form."},
+		{"Codes", "/codes", "Generate QR codes and barcodes as SVG or PNG with the qrcode and barcode packages, and try the view functions on a live page."},
+		{"Calendar", "/calendar", "Public holidays by country and year and a business day calculator, built on the holidays package and shown on a live Laravel Go page."},
 	}},
 	{Title: "Content", Pages: []Page{
-		{"Blog", "/posts"},
-		{"Insights", "/insights"},
-		{"Excel", "/excel"},
-		{"Redirects", "/admin/redirects"},
+		{"Blog", "/posts", "A localized blog on Laravel Go with slugs, hashids, nested categories, revisions, filters, sortable columns and cross-model search."},
+		{"Insights", "/insights", "Charts of posts and views per day, week, month or year built with the trend package, with the numbers and the Laravel Go code beside them."},
+		{"Excel", "/excel", "Export posts to Excel or CSV and import a spreadsheet with row checks, using the fastexcel package for Laravel Go."},
+		{"Redirects", "/admin/redirects", "Manage redirect rules for missing URLs and read the log of 404 requests with the redirects package for Laravel Go."},
 	}},
 	{Title: "People", Pages: []Page{
-		{"Visitor", "/visitor"},
-		{"Access", "/access"},
+		{"Visitor", "/visitor", "See your user agent, Cloudflare client address and GeoIP location as Laravel Go reads them, and generate an initials avatar for any name."},
+		{"Access", "/access", "Roles, abilities and permissions checked per model with the bouncer and laratrust packages, shown on a live Laravel Go page."},
 	}},
 	{Title: "Integrations", Pages: []Page{
-		{"GraphQL", "/graphql-examples"},
-		{"Payments and APIs", "/payments"},
-		{"Notifications", "/notifications"},
+		{"GraphQL", "/graphql-examples", "Run example GraphQL queries against the SDL-first lighthouse server of this Laravel Go demo and read the results in the browser."},
+		{"Payments and APIs", "/payments", "Mollie, PayPal, OpenAI and geocoding clients for Laravel Go, answered from a dry-run recorder so nothing leaves the demo."},
+		{"Notifications", "/notifications", "Send test notifications through Telegram, WhatsApp, Twilio, NetGSM, SendGrid and more, recorded in dry-run mode for Laravel Go."},
 	}},
 	{Title: "Tools", Pages: []Page{
-		{"Developer", "/developer"},
+		{"Developer", "/developer", "Developer tools for Laravel Go: generate seeders and migrations from an existing database, browse logs and test with a fake logger."},
 	}},
 }
 

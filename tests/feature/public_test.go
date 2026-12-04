@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"unicode/utf8"
 
 	laravel "go.laravel.com"
 	"go.laravel.com/laraveltest"
@@ -195,7 +196,7 @@ func TestPublicDemoRateLimitsWritesAndHeavyRoutes(t *testing.T) {
 		client.Post("/validation/email", url.Values{"email": {"ada@example.com"}}).AssertOK()
 	}
 	client.Post("/validation/email", url.Values{"email": {"ada@example.com"}}).AssertTooManyRequests().
-		AssertHeaderPresent("Retry-After").AssertHeader("X-Robots-Tag", "noindex, nofollow")
+		AssertHeaderPresent("Retry-After").AssertHeader("X-Robots-Tag", "noindex, follow")
 	// Another visitor has a count of their own.
 	from(c, 2).Post("/validation/email", url.Values{"email": {"ada@example.com"}}).AssertOK()
 
@@ -268,7 +269,6 @@ func TestPublicDemoHeadersBannerAndRobots(t *testing.T) {
 	c := publicClient(t, nil)
 	for _, path := range []string{"/", "/posts", "/no-such-page", "/css/app.css"} {
 		res := c.Get(path).
-			AssertHeader("X-Robots-Tag", "noindex, nofollow").
 			AssertHeader("X-Content-Type-Options", "nosniff").
 			AssertHeader("X-Frame-Options", "DENY").
 			AssertHeader("Referrer-Policy", "strict-origin-when-cross-origin").
@@ -278,11 +278,126 @@ func TestPublicDemoHeadersBannerAndRobots(t *testing.T) {
 		}
 	}
 	c.Get("/").AssertSee(ozsuite.PublicBanner)
+	// The test host is not the canonical host.
 	c.Get("/robots.txt").AssertOK().AssertSee("Disallow: /")
 
 	local := tests.New(t)
 	local.Get("/").AssertOK().AssertDontSee(ozsuite.PublicBanner).AssertHeaderMissing("X-Robots-Tag")
 	local.Get("/robots.txt").AssertNotFound()
+	local.Get("/sitemap.xml").AssertNotFound()
+	local.Get("/llms.txt").AssertNotFound()
+}
+
+const (
+	canonicalHost = "godemo.ozkanozcan.com"
+	cloudHost     = "ozsuite-go-demo.laravel.cloud"
+)
+
+// indexingClient is the public demo as it runs in production: the custom
+// domain is canonical, the platform domain answers too.
+func indexingClient(t *testing.T) *laraveltest.Client {
+	return publicClient(t, map[string]string{
+		"APP_ENV": "production", "APP_DEBUG": "false", "APP_URL": "https://" + cloudHost, "DEMO_HOSTS": canonicalHost,
+	})
+}
+
+// indexable lists the home page and every page of the navigation.
+func indexable() []string {
+	paths := []string{"/"}
+	for _, page := range ozsuite.Pages() {
+		paths = append(paths, page.Path)
+	}
+
+	return paths
+}
+
+func TestPublicDemoRobotsFollowsTheHost(t *testing.T) {
+	c := indexingClient(t)
+	c.Get("https://" + canonicalHost + "/robots.txt").AssertOK().
+		AssertSee("User-agent: *").AssertSee("Allow: /").AssertSee("Disallow: /graphql$").
+		AssertSee("Sitemap: https://" + canonicalHost + "/sitemap.xml")
+	other := c.Get("https://" + cloudHost + "/robots.txt").AssertOK()
+	other.AssertSee("Disallow: /\n").AssertDontSee("Allow:").AssertDontSee("Sitemap:")
+}
+
+func TestPublicDemoSitemapListsTheIndexablePages(t *testing.T) {
+	c := indexingClient(t)
+	res := c.Get("https://"+canonicalHost+"/sitemap.xml").AssertOK().AssertHeaderContains("Content-Type", "application/xml").
+		AssertSee("<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
+	for _, path := range indexable() {
+		res.AssertSee("<loc>https://" + canonicalHost + path + "</loc>")
+	}
+	res.AssertDontSee(cloudHost).AssertDontSee("/posts/")
+}
+
+func TestPublicDemoOnlyIndexesTheNavigationOnTheCanonicalHost(t *testing.T) {
+	c := indexingClient(t)
+	canonical := "https://" + canonicalHost
+
+	for _, path := range indexable() {
+		page := from(c, len(path)).Get(canonical + path).AssertOK().AssertHeaderMissing("X-Robots-Tag")
+		page.AssertSee(`<link rel="canonical" href="` + canonical + path + `">`).
+			AssertSee(`<meta property="og:type" content="website">`).
+			AssertSee(`<meta property="og:url" content="` + canonical + path + `">`).
+			AssertSee(`<meta property="og:image" content="` + canonical + `/img/og.jpg">`).
+			AssertSee(`<meta property="og:image:width" content="1200">`).
+			AssertSee(`<meta property="og:image:height" content="630">`).
+			AssertSee(`<meta name="twitter:card" content="summary_large_image">`).
+			AssertSee(`<meta name="twitter:image" content="` + canonical + `/img/og.jpg">`)
+	}
+	// The query string is not part of the canonical URL.
+	c.Get(canonical + "/posts?page=2&sort=title").AssertOK().AssertSee(`<link rel="canonical" href="` + canonical + `/posts">`)
+
+	// The same page on the platform host, and paths that are not pages.
+	c.Get("https://"+cloudHost+"/posts").AssertOK().AssertHeader("X-Robots-Tag", "noindex, follow").
+		AssertSee(`<link rel="canonical" href="` + canonical + `/posts">`)
+	for _, path := range []string{"/no-such-page", "/css/app.css", "/en/posts", "/graphql", "/captcha"} {
+		c.Get(canonical+path).AssertHeader("X-Robots-Tag", "noindex, follow")
+	}
+	from(c, 1).Post(canonical+"/payments", url.Values{"provider": {"openai"}}).AssertHeader("X-Robots-Tag", "noindex, follow")
+}
+
+func TestPublicDemoHomeHasTheStructuredDataAndTitle(t *testing.T) {
+	c := indexingClient(t)
+	c.Get("https://" + canonicalHost + "/").AssertOK().
+		AssertSee(fmt.Sprintf("<title>OzSuite for Laravel Go: %d packages in one live demo</title>", len(ozsuite.Catalog))).
+		AssertSee(`<script type="application/ld+json">`).
+		AssertSee(`"@type":"WebSite"`).AssertSee(`"@type":"Person"`).AssertSee(`"@type":"SoftwareSourceCode"`).
+		AssertSee(`"codeRepository":"https://github.com/ozkanozcan/ozsuite-go-demo"`).
+		AssertSee(`"sameAs":["https://github.com/ozkanozcan"]`)
+	// Only the home page has them.
+	c.Get("https://" + canonicalHost + "/codes").AssertOK().AssertDontSee(`"@type":"WebSite"`).
+		AssertSee("<title>QR codes and barcodes · OzSuite for Laravel Go</title>")
+}
+
+func TestPublicDemoLLMsTxtListsThePages(t *testing.T) {
+	c := indexingClient(t)
+	res := c.Get("https://"+canonicalHost+"/llms.txt").AssertOK().AssertHeaderContains("Content-Type", "text/plain; charset=utf-8").
+		AssertSee("# OzSuite for Laravel Go").AssertSee("\n> ").AssertSee("## Pages").AssertSee("## Source").
+		AssertSee("https://github.com/ozkanozcan/ozsuite-go-demo").AssertSee("https://ozkanozcan.com")
+	for _, page := range ozsuite.Pages() {
+		res.AssertSee("- [" + page.Title + "](https://" + canonicalHost + page.Path + "): " + page.Description)
+	}
+}
+
+func TestPageDescriptionsAreUniqueAndSized(t *testing.T) {
+	seen := map[string]string{}
+	check := func(path, text string) {
+		if n := utf8.RuneCountInString(text); n < 110 || n > 155 {
+			t.Errorf("%s: description has %d characters, want 110 to 155", path, n)
+		}
+		if other, ok := seen[text]; ok {
+			t.Errorf("%s repeats the description of %s", path, other)
+		}
+		seen[text] = path
+		if strings.Contains(text, "\u2014") {
+			t.Errorf("%s: description has an em dash", path)
+		}
+	}
+	check("/", ozsuite.HomeDescription())
+	for _, page := range ozsuite.Pages() {
+		check(page.Path, page.Description)
+	}
 }
 
 func TestPublicDemoCountsByTheClientAddressBehindTrustedProxies(t *testing.T) {

@@ -25,6 +25,8 @@ func ViewFuncs(ctx context.Context) template.FuncMap {
 		"assetVersion": AssetVersion,
 		"demoNav":      func() []PageGroup { return PageGroups },
 		"pathActive":   PathActive,
+		"seo":          func(path any) Meta { return MetaFor(ctx, path) },
+		"homeJsonLd":   func() template.HTML { return HomeJSONLD(ctx) },
 		"navActive": func(current any, g PageGroup) bool {
 			for _, p := range g.Pages {
 				if PathActive(current, p.Path) {

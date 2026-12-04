@@ -1,6 +1,8 @@
 {{template "layout" .}}
 
 {{define "title"}}Home{{end}}
+{{define "fulltitle"}}OzSuite for Laravel Go: {{len .Packages}} packages in one live demo{{end}}
+{{define "head"}}{{homeJsonLd}}{{end}}
 
 {{define "content"}}
     <h1>OzSuite for Laravel Go</h1>
