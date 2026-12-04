@@ -5,6 +5,7 @@ go 1.27
 ignore ./node_modules
 
 require (
+	github.com/ozkanozcan/ozsuite-go/cloudflare v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/agent v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/avatar v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/barcode v0.2.0
@@ -49,6 +50,7 @@ require (
 	github.com/ozkanozcan/ozsuite-go/laravelgo/twilio v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/whatsapp v0.2.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/xssprotection v0.1.0
+	github.com/ozkanozcan/ozsuite-go/lighthouse v0.1.0
 	go.laravel.com v0.1.2
 )
 
@@ -82,7 +84,6 @@ require (
 	github.com/ozkanozcan/ozsuite-go/breadcrumbs v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/browserdetect v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/captcha v0.2.0 // indirect
-	github.com/ozkanozcan/ozsuite-go/cloudflare v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/columnsortable v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/crosssearch v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/disposableemail v0.1.0 // indirect
@@ -93,7 +94,6 @@ require (
 	github.com/ozkanozcan/ozsuite-go/holidays v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/iletimerkezi v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/laratrust v0.1.0 // indirect
-	github.com/ozkanozcan/ozsuite-go/lighthouse v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/localization v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/logfake v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/logviewer v0.1.0 // indirect

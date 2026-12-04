@@ -1,0 +1,56 @@
+# Posts, categories and users of the demo, served by the lighthouse package.
+
+"A blog post."
+type Post {
+    id: ID!
+    title: String!
+    slug: String!
+    locale: String!
+    status: String!
+    views: Int!
+    published_at: String
+    "The category the post belongs to."
+    category: Category @belongsTo
+    "The first 60 characters of the body, computed by a Go resolver."
+    excerpt: String! @field(resolver: "PostExcerpt")
+}
+
+"A blog category."
+type Category {
+    id: ID!
+    name: String!
+    slug: String!
+    "Posts of this category."
+    posts: [Post!]! @hasMany
+}
+
+"A user of the demo. The password is not part of the schema."
+type User {
+    id: ID!
+    name: String!
+    email: String!
+}
+
+type Query {
+    "Every post, optionally of one locale or status."
+    posts(locale: String @eq, status: String @eq, orderBy: _ @orderBy(columns: ["id", "views", "title"])): [Post!]! @all
+
+    "A page of posts."
+    postsPage(status: String @eq, orderBy: _ @orderBy(columns: ["id", "views", "title"])): [Post!]!
+        @paginate(defaultCount: 5, maxCount: 20)
+
+    "One post by id or slug."
+    post(
+        id: ID @eq @rules(apply: ["prohibits:slug", "required_without:slug"])
+        slug: String @eq @rules(apply: ["prohibits:id", "required_without:id"])
+    ): Post @find
+
+    "Every category."
+    categories: [Category!]! @all
+
+    "The seeded users."
+    users: [User!]! @all
+
+    "How many posts exist."
+    postCount: Int! @count(model: "Post")
+}
