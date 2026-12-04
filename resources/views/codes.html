@@ -2,7 +2,91 @@
 
 {{define "title"}}QR codes and barcodes{{end}}
 
+{{define "head"}}
+    <link rel="stylesheet" href="/css/forms.css">
+{{end}}
+
 {{define "content"}}
     <h1>QR codes and barcodes</h1>
-    <p class="lead">This page is being built.</p>
+    <p class="lead">
+        Codes drawn on the server: inline SVG through the <code>qrcode</code> and <code>barcode</code> view
+        functions, and image responses from handlers. Change the content and the page is drawn again.
+    </p>
+    <div class="uses"><span class="tag">qrcode</span><span class="tag">barcode</span></div>
+
+    <div class="grid grid-2">
+        <div class="card">
+            <h2>QR code</h2>
+            {{if .QR.Error}}
+                <div class="alert alert-error" role="alert">{{.QR.Error}}</div>
+            {{else}}
+                <div class="code-preview">{{qrcode .QR.Content "size" 220 "ec" .QR.EC "style" .QR.Style "color" .QR.Color}}</div>
+                <div class="actions">
+                    <a class="button" href="/codes/qr.png?{{.QR.Query}}" download="qrcode.png">Download PNG</a>
+                    <a class="button secondary" href="/codes/qr.svg?{{.QR.Query}}">Open SVG</a>
+                </div>
+                <p class="hint">The SVG above is <code>{{"{{qrcode .Content}}"}}</code>. The links are handlers that return <code>qrcode.SVGResponse</code> and <code>qrcode.PNGResponse</code>.</p>
+            {{end}}
+        </div>
+
+        <form class="card" method="GET" action="/codes">
+            <h2>Content</h2>
+            <div class="field">
+                <label for="content">QR code content</label>
+                <textarea id="content" name="content" maxlength="300">{{.QR.Content}}</textarea>
+            </div>
+            <div class="row">
+                <div class="field">
+                    <label for="ec">Error correction</label>
+                    <select id="ec" name="ec">
+                        {{range $level := .Levels}}<option value="{{$level}}"{{if eq $level $.QR.EC}} selected{{end}}>{{$level}}</option>{{end}}
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="style">Module style</label>
+                    <select id="style" name="style">
+                        {{range $style := .Styles}}<option value="{{$style}}"{{if eq $style $.QR.Style}} selected{{end}}>{{$style}}</option>{{end}}
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="color">Color</label>
+                    <input type="text" id="color" name="color" value="{{.QR.Color}}" maxlength="9">
+                </div>
+            </div>
+            <div class="row">
+                <div class="field">
+                    <label for="text">Barcode text</label>
+                    <input type="text" id="text" name="text" value="{{.Text}}" maxlength="100">
+                    <span class="hint">Code 128, Code 39 and the 2D codes.</span>
+                </div>
+                <div class="field">
+                    <label for="digits">Barcode digits</label>
+                    <input type="text" id="digits" name="digits" value="{{.Digits}}" maxlength="20" inputmode="numeric">
+                    <span class="hint">EAN-13 (with its check digit) and Interleaved 2 of 5.</span>
+                </div>
+            </div>
+            <button type="submit">Draw</button>
+        </form>
+    </div>
+
+    <h2 class="group-title">Barcodes</h2>
+    <div class="code-grid">
+        {{range .Barcode}}
+            <figure class="card">
+                <div class="code-preview">
+                    {{if .Error}}
+                        <p class="bad">{{.Error}}</p>
+                    {{else if .Is2D}}
+                        {{barcode .Data "type" .Type "width" 3}}
+                    {{else}}
+                        {{barcode .Data "type" .Type "height" 60 "text" true}}
+                    {{end}}
+                </div>
+                <figcaption>
+                    {{.Label}} ({{.Type}})
+                    {{if not .Error}}<br><a href="/codes/barcode.png?type={{.Type}}&amp;data={{.Data}}" download="{{.Type}}.png">PNG</a> - <a href="/codes/barcode.svg?type={{.Type}}&amp;data={{.Data}}">SVG</a>{{end}}
+                </figcaption>
+            </figure>
+        {{end}}
+    </div>
 {{end}}
