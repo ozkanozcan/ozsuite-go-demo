@@ -25,7 +25,7 @@ func formsPackages(d *Demo) []laravel.Package {
 		xssprotection.New(),
 		qrcode.New(),
 		barcode.New(),
-		holidays.New(),
+		turkiyeHolidays{},
 	}
 }
 
@@ -49,4 +49,16 @@ func (d *Demo) captcha(c *captcha.Config) {
 		c.Secret = TurnstileTestSecret
 		c.VerifyURL = url + "/siteverify"
 	}
+}
+
+// turkiyeHolidays installs the holidays package with the Turkish calendar,
+// unless HOLIDAYS_COUNTRY names another country. The package itself defaults to
+// the United States.
+type turkiyeHolidays struct{}
+
+// Register implements laravel.Package.
+func (turkiyeHolidays) Register(app *laravel.Registrar) error {
+	country := app.Env().String("HOLIDAYS_COUNTRY", "TR")
+
+	return holidays.New(func(c *holidays.Config) { c.Country = country }).Register(app)
 }
