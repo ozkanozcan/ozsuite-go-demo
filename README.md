@@ -11,6 +11,8 @@ application is [ozkanozcan/ozsuite-rust-demo](https://github.com/ozkanozcan/ozsu
 
 > Laravel Go (`go.laravel.com` v0.1.2) and the OzSuite packages are in beta. APIs may change before 1.0.
 
+Live demo: [https://godemo.ozkanozcan.com](https://godemo.ozkanozcan.com)
+
 ## Screenshots
 
 | Home | Access (bouncer, laratrust) |
@@ -195,6 +197,11 @@ through logfake, and more. No test touches the network: providers answer from th
 
 The application started from the official Laravel Go application skeleton (v0.1.1), with the Inertia and React
 frontend removed and SQLite instead of PostgreSQL.
+
+## Support and collaboration
+
+I build and maintain these packages. If you need support, a custom port of a Laravel package, or help moving a
+project to Laravel Go, I am available for consulting and collaboration: [get in touch](https://ozkanozcan.com/#contact).
 
 ## License
 
