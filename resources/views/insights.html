@@ -2,7 +2,55 @@
 
 {{define "title"}}Insights{{end}}
 
+{{define "head"}}<link rel="stylesheet" href="/css/data.css">{{end}}
+
 {{define "content"}}
     <h1>Insights</h1>
-    <p class="lead">This page is being built.</p>
+    <p class="lead">
+        Posts and views per month of {{.Year}}, grouped by the database and drawn as inline SVG on the server: no
+        JavaScript, no chart library. Months without posts show up as zero.
+    </p>
+    <div class="uses"><span class="tag">trend</span></div>
+
+    <div class="grid grid-2">
+        <div class="card chart">
+            <h2>{{.PostsChart.Title}}</h2>
+            {{.PostsChart.SVG}}
+        </div>
+        <div class="card chart">
+            <h2>{{.ViewsChart.Title}}</h2>
+            {{.ViewsChart.SVG}}
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>The numbers</h2>
+        <p class="muted">
+            {{.TotalPosts}} posts and {{.TotalViews}} views in {{.Year}}; the busiest month is {{.Busiest}}.
+            Change the year with <code>?year=</code>.
+        </p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Month</th><th>Posts</th><th>Views</th><th>Average views per post</th></tr></thead>
+                <tbody>
+                    {{range .Rows}}
+                        <tr><td>{{.Month}}</td><td>{{.Posts}}</td><td>{{.Views}}</td><td>{{.AverageViews}}</td></tr>
+                    {{end}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>The code</h2>
+        <pre><code>perMonth := trend.Model(model.Query[models.Post]()).
+    Between(start, end).
+    PerMonth()
+
+posts, _ := perMonth.Count(r)
+views, _ := perMonth.Sum(r, "views")
+average, _ := perMonth.Average(r, "views")
+
+labels, numbers := trend.Series(posts) // what a chart takes</code></pre>
+    </div>
 {{end}}

@@ -12,6 +12,9 @@ import (
 func dataRoutes(route *routing.Router) {
 	route.Get("/insights", insights.Show)
 	route.Get("/excel", excel.Show)
+	route.Get("/excel/export/{format}", excel.Export)
+	route.Post("/excel/import", excel.Import)
 	route.Get("/developer", developer.Show)
 	route.Get("/admin/redirects", redirects.Show)
+	route.Post("/admin/redirects", redirects.Store)
 }

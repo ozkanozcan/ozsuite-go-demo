@@ -147,6 +147,8 @@ github.com/ozkanozcan/ozsuite-go/laravelgo/lighthouse v0.1.0 h1:Vzdkq9R2HehXtJoT
 github.com/ozkanozcan/ozsuite-go/laravelgo/lighthouse v0.1.0/go.mod h1:NOwxFReiXkuYhBofzG9WBWH27+O/mp7vYB/9pZP59Rs=
 github.com/ozkanozcan/ozsuite-go/laravelgo/localization v0.1.0 h1:RlWoyaYaFk29ji9o30JP70o5aoqfORh11iQoh8KkHkQ=
 github.com/ozkanozcan/ozsuite-go/laravelgo/localization v0.1.0/go.mod h1:uhPVGTjOHJtPk+RHz2yXYT56nOmi1CWin1ZMN15mhO8=
+github.com/ozkanozcan/ozsuite-go/laravelgo/logfake v0.1.0 h1:IHHYAwVrWRoLHtNjmXuM5LkqgKPm8C2bkRhsGB7gFdg=
+github.com/ozkanozcan/ozsuite-go/laravelgo/logfake v0.1.0/go.mod h1:5SzLa/IwJTbMrSZfG4magGKNlpjlaJot3jyhoXK/u5w=
 github.com/ozkanozcan/ozsuite-go/laravelgo/logviewer v0.1.0 h1:8s0GSrUIuONXAV1GJMSuvlnhncrGnODNlHiJQ3PdtkM=
 github.com/ozkanozcan/ozsuite-go/laravelgo/logviewer v0.1.0/go.mod h1:APT9lFgh5lZuJn/tfNWNHr+G1o/R+BXvhMa7ycVzOQ0=
 github.com/ozkanozcan/ozsuite-go/laravelgo/migrationgen v0.1.0 h1:OXGd8ikZVC/wS32iw0E6SJ2REfwrqSnrAzZ0DVevwtw=
@@ -197,6 +199,8 @@ github.com/ozkanozcan/ozsuite-go/lighthouse v0.1.0 h1:td2PmE7jspSGkaYPowmm8jG/XE
 github.com/ozkanozcan/ozsuite-go/lighthouse v0.1.0/go.mod h1:JDToFEk+fcdjQxdsOshWOdneoNQewKDjHVNKrU7FXPg=
 github.com/ozkanozcan/ozsuite-go/localization v0.1.0 h1:p5B0pQb93eG+osUMzc/tKK50HpwtUct34yHtmiLuZII=
 github.com/ozkanozcan/ozsuite-go/localization v0.1.0/go.mod h1:N4K/QWstWgv3b6mrIkFnzxMn/QxXYp+6Zp9yGwHEHko=
+github.com/ozkanozcan/ozsuite-go/logfake v0.1.0 h1:uYBhxccQuavh5H0rVhJ7iOhmWLkST1dZGkW80wzxdkE=
+github.com/ozkanozcan/ozsuite-go/logfake v0.1.0/go.mod h1:xS0f5EN/257ExTXzLOfwJqWYRkczyXC5Fwc9iJrts1w=
 github.com/ozkanozcan/ozsuite-go/logviewer v0.1.0 h1:5I5fjhrPNB5JSjL/1g35SNHVSizMeco4m2NLxWz8imE=
 github.com/ozkanozcan/ozsuite-go/logviewer v0.1.0/go.mod h1:N4IlO+x6uNIuL2zTpYA2yIjWHYVSxFkqA8aprrgvkkk=
 github.com/ozkanozcan/ozsuite-go/migrationgen v0.1.0 h1:BVUrBePZ/CI9VKje4/GWkse9d+iz0wjrQlzCD/outPY=
