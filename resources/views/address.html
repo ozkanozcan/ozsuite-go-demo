@@ -2,7 +2,99 @@
 
 {{define "title"}}Address{{end}}
 
+{{define "head"}}
+    <link rel="stylesheet" href="/css/forms.css">
+    <script src="/js/address.js" defer></script>
+{{end}}
+
 {{define "content"}}
     <h1>Address</h1>
-    <p class="lead">This page is being built.</p>
+    <p class="lead">
+        A Turkish address form backed by the embedded province and district dataset. The rules check that the
+        province exists, that the district belongs to it, and that the postal code starts with the province's plate
+        code. Province and district names are matched ignoring case and accents.
+    </p>
+    <div class="uses"><span class="tag">turkiye</span></div>
+
+    {{with .Accepted}}
+        <div class="alert alert-ok" role="status">This address passed every rule.</div>
+        <div class="card">
+            <h2>Accepted address</h2>
+            <dl class="facts">
+                <dt>Street</dt><dd>{{.Street}}</dd>
+                <dt>District</dt><dd>{{.District}}</dd>
+                <dt>Province</dt><dd>{{.Province.Name}} (plate {{.Province.PlateCode}})</dd>
+                <dt>Region</dt><dd>{{.Province.Region.Name}}</dd>
+                <dt>Area codes</dt><dd>{{range $i, $code := .Province.AreaCodes}}{{if $i}}, {{end}}0{{$code}}{{end}}</dd>
+                <dt>Postal code</dt><dd>{{.PostalCode}}</dd>
+                {{if .Plate}}<dt>Plate prefix</dt><dd>{{.Plate}} is {{.PlateProvince}}</dd>{{end}}
+            </dl>
+        </div>
+    {{end}}
+
+    <div class="grid grid-2">
+        <div class="card">
+            <h2>1. Province</h2>
+            <form id="province-picker" method="GET" action="/address">
+                <div class="field">
+                    <label for="province">Province (il)</label>
+                    <select id="province" name="province"{{with error "province"}} class="invalid"{{end}}>
+                        <option value="">Select a province</option>
+                        {{range .Provinces}}
+                            <option value="{{.PlateCode}}"{{if $.Selected}}{{if eq .ID $.Selected.ID}} selected{{end}}{{end}}>{{.PlateCode}} - {{.Name}}</option>
+                        {{end}}
+                    </select>
+                    {{with error "province"}}<p class="error-text">{{.}}</p>{{end}}
+                    <span class="hint">{{len .Provinces}} provinces. The district list loads from <code>/address/districts</code>.</span>
+                </div>
+                <button type="submit" class="button secondary">Show districts</button>
+            </form>
+        </div>
+
+        <form class="card" method="POST" action="/address">
+            {{csrfField}}
+            <h2>2. District and postal code</h2>
+            <input type="hidden" id="province-hidden" name="province" value="{{if .Selected}}{{.Selected.PlateCode}}{{end}}">
+
+            <div class="field">
+                <label for="street">Street and number</label>
+                <input type="text" id="street" name="street" value="{{old "street"}}"{{with error "street"}} class="invalid"{{end}}>
+                {{with error "street"}}<p class="error-text">{{.}}</p>{{end}}
+            </div>
+            <div class="row">
+                <div class="field">
+                    <label for="district">District (ilçe)</label>
+                    <select id="district" name="district"{{with error "district"}} class="invalid"{{end}}>
+                        <option value="">Select a district</option>
+                        {{range .Districts}}
+                            <option value="{{.Name}}"{{if selected "district" .Name ""}} selected{{end}}>{{.Name}}</option>
+                        {{end}}
+                    </select>
+                    {{with error "district"}}<p class="error-text">{{.}}</p>{{end}}
+                    {{if not .Selected}}<span class="hint">Pick a province first.</span>{{end}}
+                </div>
+                <div class="field">
+                    <label for="postal_code">Postal code</label>
+                    <input type="text" id="postal_code" name="postal_code" inputmode="numeric" maxlength="5" placeholder="34000" value="{{old "postal_code"}}"{{with error "postal_code"}} class="invalid"{{end}}>
+                    {{with error "postal_code"}}<p class="error-text">{{.}}</p>{{end}}
+                    <span class="hint">Five digits, the first two are the plate code.</span>
+                </div>
+            </div>
+            <div class="field">
+                <label for="plate">Vehicle plate prefix (optional)</label>
+                <input type="text" id="plate" name="plate" inputmode="numeric" maxlength="2" placeholder="34" value="{{old "plate"}}"{{with error "plate"}} class="invalid"{{end}}>
+                {{with error "plate"}}<p class="error-text">{{.}}</p>{{end}}
+                <span class="hint">1 to 81, checked by the <code>PlateCode</code> rule.</span>
+            </div>
+            <button type="submit">Check the address</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Rules on this form</h2>
+        <pre>rule.Field(&amp;f.Province,   rule.Required, turkiye.Province{})
+rule.Field(&amp;f.District,   rule.Required, turkiye.DistrictOf{ProvinceField: "province"})
+rule.Field(&amp;f.PostalCode, rule.Required, turkiye.PostalCode{ProvinceField: "province"})
+rule.Field(&amp;f.Plate,      turkiye.PlateCode{})</pre>
+    </div>
 {{end}}
