@@ -16,6 +16,7 @@ import (
 var All = []laravel.Seeder{
 	{Name: "users", Run: users},
 	{Name: "blog", Run: blog},
+	{Name: "access", Run: access},
 }
 
 func users(ctx context.Context) error {
