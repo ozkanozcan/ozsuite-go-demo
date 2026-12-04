@@ -1,0 +1,13 @@
+{{with .}}
+    {{if gt .LastPage 1}}
+        <nav class="pager" aria-label="pages">
+            {{range .Links}}
+                {{if .URL}}
+                    <a href="{{.URL}}"{{if .Active}} aria-current="page"{{end}}>{{.Label}}</a>
+                {{else}}
+                    <span>{{.Label}}</span>
+                {{end}}
+            {{end}}
+        </nav>
+    {{end}}
+{{end}}

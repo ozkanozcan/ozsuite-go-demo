@@ -1,0 +1,41 @@
+{{template "layout" .}}
+
+{{define "lang"}}{{.Locale}}{{end}}
+{{define "title"}}{{.L.Categories}}{{end}}
+{{define "head"}}<link rel="stylesheet" href="/css/blog.css">{{end}}
+
+{{define "content"}}
+    <h1>{{.L.Tree}}</h1>
+    <p class="lead">{{.L.TreeLead}}</p>
+    <div class="uses"><span class="tag">nestedset</span><span class="tag">slug</span><span class="tag">breadcrumbs</span></div>
+    {{template "blog.nav" .}}
+
+    {{if .Broken}}
+        <div class="alert alert-error">The tree has inconsistent bounds.</div>
+    {{else}}
+        <div class="alert alert-ok">nestedset.IsBroken: the tree is consistent.</div>
+    {{end}}
+
+    <div class="card table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>{{.L.Category}}</th><th>{{.L.Depth}}</th><th>{{.L.Ancestors}}</th>
+                    <th>{{.L.Descendants}}</th><th>{{.L.PostCount}}</th><th>lft / rgt</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{range .Nodes}}
+                    <tr>
+                        <td><span class="tree-depth">{{range seq .Depth}}&mdash;{{end}}</span> <a href="{{.PostsURL}}">{{.Name}}</a> <span class="muted">/{{.Slug}}</span></td>
+                        <td>{{.Depth}}</td>
+                        <td>{{join " / " .Ancestors}}</td>
+                        <td>{{.Descendants}}</td>
+                        <td>{{.Posts}}</td>
+                        <td><code>{{.Lft}} / {{.Rgt}}</code></td>
+                    </tr>
+                {{end}}
+            </tbody>
+        </table>
+    </div>
+{{end}}

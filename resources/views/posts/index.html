@@ -1,8 +1,113 @@
 {{template "layout" .}}
 
-{{define "title"}}Blog{{end}}
+{{define "lang"}}{{.Locale}}{{end}}
+{{define "title"}}{{.L.Blog}}{{end}}
+{{define "head"}}<link rel="stylesheet" href="/css/blog.css">{{end}}
 
 {{define "content"}}
-    <h1>Blog</h1>
-    <p class="lead">This page is being built.</p>
+    <h1>{{.L.Blog}}</h1>
+    <p class="lead">{{.L.BlogLead}}</p>
+    <div class="uses">
+        {{range list "slug" "hashids" "breadcrumbs" "columnsortable" "modelfilter" "querycache" "revisionable" "crosssearch" "nestedset" "localization"}}
+            <span class="tag">{{.}}</span>
+        {{end}}
+    </div>
+
+    {{template "blog.nav" .}}
+
+    <form class="searchbox" method="GET" action="{{.SearchURL}}" role="search">
+        <input type="text" name="q" placeholder="{{.L.SearchHint}}" aria-label="{{.L.SearchHint}}">
+        <button type="submit">{{.L.Search}}</button>
+    </form>
+
+    <div class="card">
+        <form method="GET" action="{{.IndexURL}}" class="filters">
+            <div class="field">
+                <label for="f-title">{{.L.TitleContains}}</label>
+                <input type="text" id="f-title" name="title" value="{{.Filters.Title}}">
+            </div>
+            <div class="field">
+                <label for="f-status">{{.L.Status}}</label>
+                <select id="f-status" name="status">
+                    <option value="">{{.L.AnyStatus}}</option>
+                    {{range .Statuses}}<option value="{{.}}"{{if eq . $.Filters.Status}} selected{{end}}>{{.}}</option>{{end}}
+                </select>
+            </div>
+            <div class="field">
+                <label for="f-locale">{{.L.Locale}}</label>
+                <select id="f-locale" name="locale">
+                    <option value="all"{{if eq .Filters.Locale "all"}} selected{{end}}>{{.L.AnyLocale}}</option>
+                    <option value="en"{{if eq .Filters.Locale "en"}} selected{{end}}>en</option>
+                    <option value="tr"{{if eq .Filters.Locale "tr"}} selected{{end}}>tr</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="f-category">{{.L.Category}}</label>
+                <select id="f-category" name="category">
+                    <option value="">{{.L.AnyCategory}}</option>
+                    {{range .Categories}}<option value="{{.ID}}"{{if eq (printf "%d" .ID) $.Filters.Category}} selected{{end}}>{{.Label}}</option>{{end}}
+                </select>
+            </div>
+            <div class="field actions">
+                <button type="submit">{{.L.Filter}}</button>
+                <a href="{{.IndexURL}}">{{.L.Reset}}</a>
+            </div>
+        </form>
+        <p class="hint">A category filter includes the posts of its descendants, found with the nested set bounds.</p>
+    </div>
+
+    <div class="card table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>{{sortablelink "id" "ID"}}</th>
+                    <th>{{sortablelink "title" .L.Title}}</th>
+                    <th>{{.L.Category}}</th>
+                    <th>{{sortablelink "status" .L.Status}}</th>
+                    <th>{{sortablelink "locale" .L.Locale}}</th>
+                    <th>{{sortablelink "views" .L.Views}}</th>
+                    <th>{{sortablelink "published_at" .L.Published}}</th>
+                    <th>{{.L.Hashid}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{range .Posts}}
+                    <tr>
+                        <td>{{.ID}}</td>
+                        <td><a href="{{.URL}}">{{.Title}}</a></td>
+                        <td>{{.Category}}</td>
+                        <td>{{.Status}}</td>
+                        <td>{{.Locale}}</td>
+                        <td>{{.Views}}</td>
+                        <td>{{date "2006-01-02" .PublishedAt}}</td>
+                        <td><code class="hashid">{{.HashID}}</code></td>
+                    </tr>
+                {{else}}
+                    <tr><td colspan="8" class="muted">{{$.L.NoPosts}}</td></tr>
+                {{end}}
+            </tbody>
+        </table>
+        <p class="muted">{{.Pager.Total}} posts, page {{.Pager.CurrentPage}} of {{.Pager.LastPage}}</p>
+        {{template "blog.pager" .Pager}}
+    </div>
+
+    <div class="card">
+        <h2>{{.L.QueryCache}}</h2>
+        {{if .Cache.Hit}}
+            <p class="cache-state hit">{{.L.CacheHit}}</p>
+        {{else}}
+            <p class="cache-state miss">{{.L.CacheMiss}}</p>
+        {{end}}
+        <p class="muted">
+            Store totals since start: {{.Cache.Totals.Hits}} hits, {{.Cache.Totals.Misses}} misses,
+            {{.Cache.Totals.Stored}} results stored. Reload the page: the same query is a HIT.
+            Creating or editing a post flushes the cache, so the next load is a MISS.
+        </p>
+        <form method="POST" action="{{.FlushURL}}" class="inline-form">
+            {{csrfField}}
+            <button type="submit" class="secondary">{{.L.CacheFlush}}</button>
+        </form>
+        <h3>SQL of the page query</h3>
+        <pre>{{.SQL}}</pre>
+    </div>
 {{end}}

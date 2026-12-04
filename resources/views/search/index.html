@@ -1,0 +1,44 @@
+{{template "layout" .}}
+
+{{define "lang"}}{{.Locale}}{{end}}
+{{define "title"}}{{.L.Search}}{{end}}
+{{define "head"}}<link rel="stylesheet" href="/css/blog.css">{{end}}
+
+{{define "content"}}
+    <h1>{{.L.Search}}</h1>
+    <p class="lead">{{.L.SearchLead}}</p>
+    <div class="uses"><span class="tag">crosssearch</span><span class="tag">hashids</span><span class="tag">nestedset</span></div>
+    {{template "blog.nav" .}}
+
+    <form class="searchbox" method="GET" action="{{.SearchURL}}" role="search">
+        <input type="text" name="q" value="{{.Term}}" placeholder="{{.L.SearchHint}}" aria-label="{{.L.SearchHint}}">
+        <button type="submit">{{.L.Search}}</button>
+    </form>
+
+    {{if .Term}}
+        <div class="card table-wrap">
+            <p class="muted">
+                {{range $type, $count := .Counts}}{{$type}}: {{$count}} &nbsp;{{end}}
+            </p>
+            <table>
+                <thead><tr><th>{{.L.Type}}</th><th>{{.L.Result}}</th><th></th></tr></thead>
+                <tbody>
+                    {{range .Hits}}
+                        <tr>
+                            <td><span class="type {{lower .Type}}">{{.Type}}</span></td>
+                            <td><a href="{{.URL}}">{{.Title}}</a></td>
+                            <td class="muted">{{.Excerpt}}</td>
+                        </tr>
+                    {{else}}
+                        <tr><td colspan="3" class="muted">{{$.L.NoResults}}</td></tr>
+                    {{end}}
+                </tbody>
+            </table>
+            {{template "blog.pager" .Pager}}
+        </div>
+        <div class="card">
+            <h3>SQL</h3>
+            <pre>{{.SQL}}</pre>
+        </div>
+    {{end}}
+{{end}}

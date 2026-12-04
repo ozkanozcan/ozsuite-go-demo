@@ -1,0 +1,68 @@
+{{template "layout" .}}
+
+{{define "lang"}}{{.Locale}}{{end}}
+{{define "title"}}{{.Post.Title}}{{end}}
+{{define "head"}}<link rel="stylesheet" href="/css/blog.css">{{end}}
+
+{{define "content"}}
+    <h1>{{.Post.Title}}</h1>
+    <p class="meta">
+        {{.Post.Status}} / {{.Post.Locale}}{{with .Post.Category}} / {{.}}{{end}}
+        / {{.L.Published}}: {{date "2006-01-02" .Post.PublishedAt}}
+    </p>
+    <div class="uses">
+        {{range list "hashids" "slug" "breadcrumbs" "nestedset" "revisionable" "localization"}}
+            <span class="tag">{{.}}</span>
+        {{end}}
+    </div>
+
+    {{template "blog.nav" .}}
+
+    {{with session "status"}}<div class="alert alert-ok" role="status">{{.}}</div>{{end}}
+
+    <div class="grid grid-2">
+        <article class="card">
+            <h2>{{.L.Body}}</h2>
+            <div class="rendered">{{purify .Post.Body}}</div>
+            <p><a class="button secondary" href="{{.EditURL}}">{{.L.EditPost}}</a></p>
+        </article>
+
+        <aside class="card">
+            <h2>URL</h2>
+            <dl class="facts">
+                <dt>{{.L.Hashid}}</dt><dd><code class="hashid">{{.Post.HashID}}</code></dd>
+                <dt>{{.L.DecodedID}}</dt><dd><code>{{.Decoded}}</code></dd>
+                <dt>{{.L.Slug}}</dt><dd><code>{{.Post.Slug}}</code></dd>
+                <dt>URL</dt><dd><code>{{.Post.URL}}</code></dd>
+            </dl>
+            <p class="hint">
+                The slug comes from the title with Turkish letters transliterated
+                (Çalışma Şekli becomes calisma-sekli). The id in the URL is a Hashid of the primary key.
+            </p>
+        </aside>
+    </div>
+
+    <div class="card table-wrap">
+        <h2>{{.L.Revisions}}</h2>
+        {{if .Revisions}}
+            <table>
+                <thead>
+                    <tr><th>{{.L.When}}</th><th>{{.L.Who}}</th><th>{{.L.What}}</th><th>{{.L.Old}}</th><th>{{.L.New}}</th></tr>
+                </thead>
+                <tbody>
+                    {{range .Revisions}}
+                        <tr>
+                            <td>{{.At}}</td>
+                            <td>{{.Who}}</td>
+                            <td>{{.Field}}</td>
+                            <td><span class="diff-old">{{.Old}}</span></td>
+                            <td><span class="diff-new">{{.New}}</span></td>
+                        </tr>
+                    {{end}}
+                </tbody>
+            </table>
+        {{else}}
+            <p class="muted">{{.L.NoRevisions}}</p>
+        {{end}}
+    </div>
+{{end}}

@@ -1,0 +1,12 @@
+<nav class="blog-nav" aria-label="{{.L.Blog}}">
+    <a href="{{.IndexURL}}">{{.L.Blog}}</a>
+    <a href="{{.CategoriesURL}}">{{.L.Categories}}</a>
+    <a href="{{.SearchURL}}">{{.L.Search}}</a>
+    <a href="{{.NewURL}}">{{.L.NewPost}}</a>
+    <span class="spacer"></span>
+    <span class="lang">{{.L.Language}}:
+        {{range locales}}
+            <a href="{{.URL}}" hreflang="{{.Locale.Code}}"{{if .Current}} aria-current="true"{{end}}>{{.Locale.Native}}</a>
+        {{end}}
+    </span>
+</nav>

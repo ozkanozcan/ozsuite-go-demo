@@ -1,0 +1,39 @@
+<form method="POST" action="{{.Action}}">
+    {{csrfField}}
+    {{if eq .Method "PUT"}}{{methodField "PUT"}}{{end}}
+
+    <div class="field">
+        <label for="title">{{.L.Title}}</label>
+        <input type="text" id="title" name="title" value="{{old "title" .Post.Title}}">
+        {{with error "title"}}<p class="error-text">{{.}}</p>{{end}}
+    </div>
+    <div class="field">
+        <label for="body">{{.L.Body}}<span class="hint">HTML is sanitized when the post is shown.</span></label>
+        <textarea id="body" name="body">{{old "body" .Post.Body}}</textarea>
+        {{with error "body"}}<p class="error-text">{{.}}</p>{{end}}
+    </div>
+    <div class="row">
+        <div class="field">
+            <label for="status">{{.L.Status}}</label>
+            <select id="status" name="status">
+                {{range .Statuses}}<option value="{{.}}"{{if selected "status" . $.Post.Status}} selected{{end}}>{{.}}</option>{{end}}
+            </select>
+            {{with error "status"}}<p class="error-text">{{.}}</p>{{end}}
+        </div>
+        <div class="field">
+            <label for="locale">{{.L.Locale}}</label>
+            <select id="locale" name="locale">
+                {{range list "en" "tr"}}<option value="{{.}}"{{if selected "locale" . $.Post.Locale}} selected{{end}}>{{.}}</option>{{end}}
+            </select>
+        </div>
+        <div class="field">
+            <label for="category_id">{{.L.Category}}</label>
+            <select id="category_id" name="category_id">
+                {{range .Categories}}<option value="{{.ID}}"{{if selected "category_id" .ID $.Post.CategoryID}} selected{{end}}>{{.Label}}</option>{{end}}
+            </select>
+            {{with error "category_id"}}<p class="error-text">{{.}}</p>{{end}}
+        </div>
+    </div>
+    <button type="submit">{{.L.Save}}</button>
+    <a class="button secondary" href="{{.IndexURL}}">{{.L.Cancel}}</a>
+</form>

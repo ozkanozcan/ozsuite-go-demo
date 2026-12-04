@@ -1,0 +1,15 @@
+{{template "layout" .}}
+
+{{define "lang"}}{{.Locale}}{{end}}
+{{define "title"}}{{.Heading}}{{end}}
+{{define "head"}}<link rel="stylesheet" href="/css/blog.css">{{end}}
+
+{{define "content"}}
+    <h1>{{.Heading}}</h1>
+    <p class="lead">Saving a post fills its slug (slug), flushes the cached queries (querycache) and records the change (revisionable).</p>
+    <div class="uses">
+        <span class="tag">slug</span><span class="tag">querycache</span><span class="tag">revisionable</span><span class="tag">nestedset</span>
+    </div>
+    {{template "blog.nav" .}}
+    <div class="card">{{template "posts.form" .}}</div>
+{{end}}
