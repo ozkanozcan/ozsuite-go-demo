@@ -2,7 +2,85 @@
 
 {{define "title"}}Developer{{end}}
 
+{{define "head"}}<link rel="stylesheet" href="/css/data.css">{{end}}
+
 {{define "content"}}
-    <h1>Developer</h1>
-    <p class="lead">This page is being built.</p>
+    <h1>Developer tools</h1>
+    <p class="lead">
+        Code the packages write for you: a seeder from the rows in the database, a migration from the live schema, a
+        log viewer for the log files and a fake logger for tests.
+    </p>
+    <div class="uses">
+        <span class="tag">seedgen</span><span class="tag">migrationgen</span>
+        <span class="tag">logviewer</span><span class="tag">logfake</span>
+    </div>
+
+    <div class="grid grid-2">
+        <div class="card">
+            <h2>seedgen</h2>
+            <p class="muted">
+                <code>go run . iseed posts</code> writes this file to <code>database/seeders/{{.Seeder.File}}</code>.
+                Here it is generated for the first three posts without their body.
+            </p>
+            <pre class="code">{{.Seeder.Source}}</pre>
+        </div>
+
+        <div class="card">
+            <h2>migrationgen</h2>
+            <p class="muted">
+                <code>go run . migrate:generate</code> reads the database and writes a migration per table. This is
+                the one for <code>posts</code>, read from the live schema.
+            </p>
+            <pre class="code">{{.Migration}}</pre>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>logviewer</h2>
+        {{with .Logs}}
+            {{if .Enabled}}
+                <p>The viewer reads <code>{{.Dir}}</code> and is served at <a href="{{.Path}}">{{.Path}}</a>.</p>
+                {{if .Entries}}
+                    <p class="muted">The newest entries of {{.File}}:</p>
+                    <div class="table-wrap">
+                        <table>
+                            <tbody>
+                                {{range .Entries}}
+                                    <tr><td class="log-line">{{.Date}}</td><td><span class="level {{.Level}}">{{.Level}}</span></td><td class="log-line">{{.Message}}</td></tr>
+                                {{end}}
+                            </tbody>
+                        </table>
+                    </div>
+                {{else}}
+                    <div class="alert alert-warn">{{.Hint}}</div>
+                {{end}}
+            {{else}}
+                <div class="alert alert-warn">
+                    The viewer is off in this environment: logs hold secrets. It is on in the local and testing
+                    environments. Elsewhere it needs <code>LOGVIEWER_ENABLED=true</code> and then only the admin account may open it.
+                </div>
+            {{end}}
+        {{end}}
+        <p class="muted">
+            Laravel Go logs to stderr by default; the viewer reads the daily files, so <code>.env</code> needs
+            <code>LOG_CHANNEL=stderr,daily</code>. This app logs the spreadsheet imports and the missing URLs.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>logfake</h2>
+        <p class="muted">
+            In a test, the fake replaces the logger and captures every line, so a test can assert what a handler
+            logged without reading a file. It is installed by the tests only.
+        </p>
+        <pre class="code">fake := logfake.New(t)
+t.Cleanup(logfake.SetDefault(fake))
+client := tests.New(t, logfake.Use(fake))
+
+client.Get("/no-such-page").AssertNotFound()
+
+fake.AssertLogged(func(e logfake.Entry) bool {
+    return e.Level == "warning" &amp;&amp; e.Message == "404 not found"
+})</pre>
+    </div>
 {{end}}
