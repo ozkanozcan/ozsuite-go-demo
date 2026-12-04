@@ -105,21 +105,46 @@ The demo runs publicly at <https://godemo.ozkanozcan.com>. It is the same applic
   and content, 16 KB GraphQL requests, 2 KB query strings) and GraphQL queries have depth and complexity limits.
   Visitors keep at most 50 posts (the oldest go first), 500 revisions and 50 redirect rules, and redirect targets
   must be paths on this site.
-- The framework's throttle limits each client (by Fly's `Fly-Client-IP`) to 10 writes a minute, 30 image, export,
-  generator or GraphQL requests a minute and 300 requests a minute in all.
+- The framework's throttle limits each client to 10 writes a minute, 30 image, export, generator or GraphQL
+  requests a minute and 300 requests a minute in all. A client is its address as the framework resolves it
+  (`r.IP()`): the demo trusts only private networks and Cloudflare's ranges as proxies, so a client cannot choose
+  its address with an `X-Forwarded-For` header.
 - Every response carries `X-Robots-Tag: noindex, nofollow`, a Content-Security-Policy and the usual security
   headers; `/robots.txt` disallows everything; every page shows a banner.
-- The SQLite database lives on the machine's ephemeral disk. `demo:start` migrates it fresh, seeds it and starts
-  the server on every boot, and the server resets it in process every 6 hours.
+- The SQLite database lives on the instance's ephemeral disk. `demo:start` migrates it fresh, seeds it and starts
+  the server on every start, including a wake from scale to zero, and the server resets it in process every 6
+  hours.
 
-It is deployed to Fly.io from this repository: the `Dockerfile` builds a static binary (the SQLite driver is pure
-Go) into a distroless image that runs as a non-root user and writes only to `/app/storage`, and `fly.toml`
-describes the app. The application key is never in the repository or the image:
+It runs on [Laravel Cloud](https://cloud.laravel.com), built from this repository (a Flex 512 MiB instance with
+scale to zero, one replica, no database, cache or queue resource). Environment settings:
 
-```shell
-fly secrets set APP_KEY="$(go run . key:generate --show)"
-fly deploy
+| Setting | Value |
+| --- | --- |
+| Build command | `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o app .` (remove the pre-filled npm lines) |
+| Deploy commands | none (the database is created by the start command on each instance) |
+| Start command | `./app demo:start` |
+| Health checks | startup and readiness: custom endpoint `/up`; liveness: default |
+| Custom domain | `godemo.ozkanozcan.com`, added in the environment's network settings |
+
+Environment variables, next to the ones Cloud sets itself (`APP_KEY`, `APP_ENV`, `APP_DEBUG`, `APP_URL`, `PORT`,
+`LOG_CHANNEL`):
+
+```ini
+DEMO_PUBLIC=true
+DEMO_HOSTS=godemo.ozkanozcan.com,<environment>.laravel.cloud
+DATABASE_URL=sqlite:storage/app/demo.sqlite
+SESSION_DRIVER=database
+SESSION_LIFETIME=60
+CACHE_STORE=database
+QUEUE_CONNECTION=sync
+BROADCAST_CONNECTION=log
+MAIL_MAILER=log
 ```
+
+`DEMO_HOSTS` lists the hosts the application answers next to the host of `APP_URL`, comma separated (an entry may
+be `*.example.com`). `DEMO_TRUSTED_PROXIES` replaces the proxies the public demo trusts, if the platform's ever
+change. The application key comes from Cloud and is never in the repository. The health route `/up` answers
+before the host check, the rate limits and any database query.
 
 ## Test keys and test data
 
