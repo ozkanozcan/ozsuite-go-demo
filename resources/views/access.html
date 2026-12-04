@@ -2,7 +2,100 @@
 
 {{define "title"}}Access{{end}}
 
+{{define "head"}}<link rel="stylesheet" href="/css/people.css">{{end}}
+
 {{define "content"}}
     <h1>Access</h1>
-    <p class="lead">This page is being built.</p>
+    <p class="lead">
+        Two ways to say who may do what. Bouncer keeps abilities and roles in four tables (prefixed
+        <code>bouncer_</code>, because both packages would create a <code>roles</code> table), Laratrust keeps roles
+        and permissions in its own. The seeder gave the three users the same rules in both, and the matrices below
+        ask each package through its own API.
+    </p>
+    <div class="uses"><span class="tag">bouncer</span><span class="tag">laratrust</span></div>
+
+    {{if .Agree}}
+        <div class="alert alert-ok" role="status">Both packages give the same answer for every user and ability.</div>
+    {{else}}
+        <div class="alert alert-warn" role="status">The packages disagree. Run <code>go run . migrate:fresh --seed</code> to reseed.</div>
+    {{end}}
+
+    {{$abilities := .Abilities}}
+    <div class="grid grid-2">
+        <section class="card access-side">
+            <h2>Bouncer</h2>
+            <div class="table-wrap">
+                <table class="matrix">
+                    <thead>
+                        <tr><th>User</th>{{range $abilities}}<th>{{.}}</th>{{end}}</tr>
+                    </thead>
+                    <tbody>
+                        {{range .Rows}}
+                            <tr>
+                                <td>{{.Name}}<span class="hint">{{range .BouncerRoles}}{{.}} {{end}}</span></td>
+                                {{range .Bouncer}}
+                                    {{if .}}<td class="allowed">allowed</td>{{else}}<td class="denied">denied</td>{{end}}
+                                {{end}}
+                            </tr>
+                        {{end}}
+                    </tbody>
+                </table>
+            </div>
+            <p class="hint">Computed with <code>bouncer.From(ctx).Can(ctx, entity, ability)</code>.</p>
+        </section>
+
+        <section class="card access-side">
+            <h2>Laratrust</h2>
+            <div class="table-wrap">
+                <table class="matrix">
+                    <thead>
+                        <tr><th>User</th>{{range $abilities}}<th>{{.}}</th>{{end}}</tr>
+                    </thead>
+                    <tbody>
+                        {{range .Rows}}
+                            <tr>
+                                <td>{{.Name}}<span class="hint">{{range .LaratrustRoles}}{{.}} {{end}}</span></td>
+                                {{range .Laratrust}}
+                                    {{if .}}<td class="allowed">allowed</td>{{else}}<td class="denied">denied</td>{{end}}
+                                {{end}}
+                            </tr>
+                        {{end}}
+                    </tbody>
+                </table>
+            </div>
+            <p class="hint">Computed with <code>laratrust.From(ctx).User(subject).IsAbleTo(ctx, permission)</code>.</p>
+        </section>
+    </div>
+
+    <h2 class="group-title">Middleware</h2>
+    <div class="grid grid-2">
+        <section class="card">
+            <h3>Bouncer: <code>CanAbility</code></h3>
+<pre>route.Middleware(bouncer.CanAbility[Member]{Ability: "posts.edit"}).
+    Get("/bouncer", handler)</pre>
+            <p>Guests get 401, users without the ability 403. Try the route as each user:</p>
+            <ul>
+                <li><a href="/access/demo/bouncer?as=admin@example.com">admin</a></li>
+                <li><a href="/access/demo/bouncer?as=editor@example.com">editor</a></li>
+                <li><a href="/access/demo/bouncer?as=reader@example.com">reader</a> (403)</li>
+                <li><a href="/access/demo/bouncer">guest</a> (401)</li>
+            </ul>
+        </section>
+        <section class="card">
+            <h3>Laratrust: <code>Permission</code></h3>
+<pre>route.Middleware(laratrust.Permission[Member]("posts.edit")).
+    Get("/laratrust", handler)</pre>
+            <p>A user without the permission gets the abort code of <code>LARATRUST_ABORT_CODE</code> (403).</p>
+            <ul>
+                <li><a href="/access/demo/laratrust?as=admin@example.com">admin</a></li>
+                <li><a href="/access/demo/laratrust?as=editor@example.com">editor</a></li>
+                <li><a href="/access/demo/laratrust?as=reader@example.com">reader</a> (403)</li>
+                <li><a href="/access/demo/laratrust">guest</a> (403)</li>
+            </ul>
+        </section>
+    </div>
+    <p class="hint">
+        The demo has no login form, so a small middleware signs in the user named by <code>?as=</code> for these two
+        routes only. A real application would use its session guard.
+    </p>
 {{end}}

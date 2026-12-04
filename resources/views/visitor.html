@@ -2,7 +2,161 @@
 
 {{define "title"}}Visitor{{end}}
 
+{{define "head"}}<link rel="stylesheet" href="/css/people.css">{{end}}
+
 {{define "content"}}
     <h1>Visitor</h1>
-    <p class="lead">This page is being built.</p>
+    <p class="lead">
+        What the application can tell about whoever sends a request: the browser and device behind the user agent,
+        whether Cloudflare is in front, where the address is on a map, and an initials avatar for a name.
+    </p>
+    <div class="uses">
+        <span class="tag">agent</span><span class="tag">browserdetect</span><span class="tag">cloudflare</span>
+        <span class="tag">geoip</span><span class="tag">avatar</span>
+    </div>
+
+    <h2 id="user-agent" class="group-title">User agent</h2>
+    <form method="get" action="/visitor#user-agent" class="card">
+        <div class="field">
+            <label for="ua">Try a user agent
+                <span class="hint">Leave it empty to use the one your browser sent.</span>
+            </label>
+            <textarea id="ua" name="ua" class="mono" rows="2">{{.UA.UserAgent}}</textarea>
+        </div>
+        <button type="submit">Parse</button>
+        <div class="sample-links">
+            {{range .Samples}}<a href="{{.Link}}">{{.Label}}</a>{{end}}
+        </div>
+    </form>
+
+    <p class="ua-string">Parsed from {{.UA.Source}}: {{.UA.UserAgent}}</p>
+    <div class="grid grid-2">
+        <section class="card">
+            <h3>agent</h3>
+            <dl class="facts">
+                <dt>Browser</dt><dd>{{.UA.Agent.Browser}} {{.UA.Agent.BrowserVersion}}</dd>
+                <dt>Platform</dt><dd>{{.UA.Agent.Platform}} {{.UA.Agent.PlatformVersion}}</dd>
+                <dt>Device</dt><dd>{{.UA.Agent.Device}}</dd>
+                <dt>Device type</dt><dd>{{.UA.Agent.DeviceType}}</dd>
+                <dt>Robot</dt><dd>{{if .UA.Agent.IsRobot}}{{.UA.Agent.Robot}}{{else}}no{{end}}</dd>
+                <dt>Mobile / tablet</dt><dd>{{.UA.Agent.IsMobile}} / {{.UA.Agent.IsTablet}}</dd>
+            </dl>
+        </section>
+        <section class="card">
+            <h3>browserdetect</h3>
+            <dl class="facts">
+                <dt>Browser</dt><dd>{{.UA.Detection.BrowserFamily}} {{.UA.Detection.BrowserVersion}}</dd>
+                <dt>Engine</dt><dd>{{.UA.Detection.BrowserEngine}}</dd>
+                <dt>Platform</dt><dd>{{.UA.Detection.PlatformFamily}} {{.UA.Detection.PlatformVersion}}</dd>
+                <dt>Device</dt><dd>{{.UA.Detection.DeviceFamily}} {{.UA.Detection.DeviceModel}}</dd>
+                <dt>Device type</dt><dd>{{.UA.Detection.DeviceType}}</dd>
+                <dt>Bot</dt><dd>{{.UA.Detection.IsBot}}</dd>
+                <dt>Mobile / tablet / desktop</dt><dd>{{.UA.Detection.IsMobile}} / {{.UA.Detection.IsTablet}} / {{.UA.Detection.IsDesktop}}</dd>
+            </dl>
+        </section>
+    </div>
+
+    <h2 class="group-title">Cloudflare</h2>
+    {{with .Cloudflare}}
+    <div class="grid grid-2">
+        <section class="card">
+            <h3>This request</h3>
+            <dl class="facts">
+                <dt>Middleware</dt><dd>{{if .Enabled}}on{{else}}off{{end}}</dd>
+                <dt>Connection from</dt><dd>{{.Peer}}</dd>
+                <dt>CF-Connecting-IP</dt><dd>{{if .HeaderSent}}{{.HeaderSent}}{{else}}not sent{{end}}</dd>
+                <dt>Came through Cloudflare</dt><dd>{{if .Behind}}yes{{else}}no{{end}}</dd>
+                <dt>Real client IP</dt><dd>{{.RealIP}}</dd>
+                <dt>Request.IP()</dt><dd>{{.KernelIP}}</dd>
+            </dl>
+            <p class="hint">
+                The header is believed only when the connection itself comes from a Cloudflare range; from any other
+                address it is dropped, so a visitor cannot forge it.
+            </p>
+        </section>
+        <section class="card">
+            <h3>Try it</h3>
+            <form method="get" action="/visitor#cloudflare">
+                <div class="row">
+                    <div class="field">
+                        <label for="peer">Connection from</label>
+                        <input type="text" id="peer" name="peer" value="{{if .SimPeer}}{{.SimPeer}}{{else}}173.245.48.10{{end}}">
+                    </div>
+                    <div class="field">
+                        <label for="cf_ip">CF-Connecting-IP</label>
+                        <input type="text" id="cf_ip" name="cf_ip" value="{{if .SimHeader}}{{.SimHeader}}{{else}}203.0.113.7{{end}}">
+                    </div>
+                </div>
+                <button type="submit">Resolve</button>
+            </form>
+            {{if .SimSubmitted}}
+                <p id="cloudflare" class="alert {{if .SimTrusted}}alert-ok{{else}}alert-warn{{end}}">
+                    Real client IP: <strong>{{.SimResult}}</strong>
+                    {{if .SimTrusted}}(the peer is a Cloudflare range, the header is believed){{else}}(the peer is not a Cloudflare range, the header is ignored){{end}}
+                </p>
+            {{end}}
+        </section>
+    </div>
+    <details class="card">
+        <summary>{{.RangeCount}} bundled Cloudflare ranges ({{len .IPv4}} IPv4, {{len .IPv6}} IPv6)</summary>
+        <ul class="range-list">{{range .IPv4}}<li>{{.}}</li>{{end}}{{range .IPv6}}<li>{{.}}</li>{{end}}</ul>
+        <p class="hint">Shipped with the package. This demo never downloads the lists.</p>
+    </details>
+    {{end}}
+
+    <h2 id="geoip" class="group-title">GeoIP</h2>
+    <form method="get" action="/visitor#geoip" class="card">
+        <div class="field">
+            <label for="ip">Look up an address
+                <span class="hint">Only the addresses of MaxMind's tiny test database have records, for example 81.2.69.142, 2.125.160.216 or 89.160.20.112.</span>
+            </label>
+            <input type="text" id="ip" name="ip" value="{{.IPInput}}" placeholder="81.2.69.142">
+        </div>
+        <button type="submit">Locate</button>
+    </form>
+    <div class="grid grid-3">
+        {{range .Locations}}
+            <section class="card">
+                <h3>{{.Label}}</h3>
+                {{if .Error}}<p class="error-text">{{.Error}}</p>{{end}}
+                <dl class="facts">
+                    <dt>Country</dt><dd>{{.Location.Country}} {{.Location.ISOCode}}</dd>
+                    <dt>City</dt><dd>{{.Location.City}}</dd>
+                    <dt>Region</dt><dd>{{.Location.StateName}}</dd>
+                    <dt>Time zone</dt><dd>{{.Location.Timezone}}</dd>
+                    <dt>Position</dt><dd>{{.Location.Lat}}, {{.Location.Lon}}</dd>
+                    <dt>Currency</dt><dd>{{.Location.Currency}}</dd>
+                    <dt>Source</dt><dd>{{if .Location.Default}}default location (local or unknown address){{else}}{{.Location.Driver}}{{end}}</dd>
+                </dl>
+            </section>
+        {{end}}
+    </div>
+
+    <h2 id="avatar" class="group-title">Avatar</h2>
+    <section class="card">
+        <div class="avatars">
+            {{range .Avatars.Users}}
+                <figure>{{.SVG}}{{.Name}}<br>{{.Initials}}</figure>
+            {{end}}
+        </div>
+        <p class="hint">Made with <code>avatar.Make(ctx, name).WithSize(64).SVG()</code>.</p>
+    </section>
+    <form method="get" action="/visitor#avatar" class="card">
+        <div class="field">
+            <label for="name">Make an avatar for a name</label>
+            <input type="text" id="name" name="name" value="{{if .Avatars.Typed.Submitted}}{{.Avatars.Typed.Name}}{{end}}" placeholder="Ada Lovelace">
+        </div>
+        <button type="submit">Make</button>
+    </form>
+    <section class="card">
+        <div class="avatars">
+            <figure>{{.Avatars.Typed.SVG}}SVG</figure>
+            <figure><img src="{{.Avatars.Typed.PNGLink}}" width="64" height="64" alt="PNG avatar of {{.Avatars.Typed.Name}}">PNG</figure>
+        </div>
+        <p>
+            <a href="{{.Avatars.Typed.SVGLink}}">avatar.svg</a> and <a href="{{.Avatars.Typed.PNGLink}}">avatar.png</a>
+            are served with <code>avatar.SVGResponse</code> and <code>avatar.PNGResponse</code>.
+        </p>
+        <p class="hint">Gravatar URL, built but not fetched: <code>{{.Avatars.Typed.Gravatar}}</code></p>
+    </section>
 {{end}}

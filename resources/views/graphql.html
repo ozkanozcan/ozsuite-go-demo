@@ -2,7 +2,41 @@
 
 {{define "title"}}GraphQL{{end}}
 
+{{define "head"}}<link rel="stylesheet" href="/css/people.css">{{end}}
+
 {{define "content"}}
     <h1>GraphQL</h1>
-    <p class="lead">This page is being built.</p>
+    <p class="lead">
+        The lighthouse package turns a schema with directives into a GraphQL server: <code>@all</code>,
+        <code>@paginate</code> and <code>@find</code> read the demo's tables, <code>@belongsTo</code> follows a
+        relation, and one field is a Go resolver. The endpoint is <code>{{.Endpoint}}</code> (route group
+        <code>{{.Group}}</code>, so no session and no CSRF check). Each example below was sent to it as a POST with a
+        JSON body when this page rendered.
+    </p>
+    <div class="uses"><span class="tag">lighthouse</span></div>
+
+    {{range .Examples}}
+        <section class="card example">
+            <h3>{{.Title}}</h3>
+            <p class="meta">{{.Description}}</p>
+            <div class="grid grid-2">
+                <div>
+                    <p class="label">Query</p>
+                    <pre>{{.Query}}</pre>
+                    {{if .Variables}}<p class="label">Variables</p><pre>{{range $k, $v := .Variables}}{{$k}}: {{$v}}{{end}}</pre>{{end}}
+                    <p class="label">curl</p>
+                    <pre>{{.Curl}}</pre>
+                </div>
+                <div>
+                    <p class="label">Result</p>
+                    <pre>{{.Result}}</pre>
+                </div>
+            </div>
+        </section>
+    {{end}}
+
+    <details class="card">
+        <summary>The schema (embedded in the binary)</summary>
+        <pre>{{.Schema}}</pre>
+    </details>
 {{end}}

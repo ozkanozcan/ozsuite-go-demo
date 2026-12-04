@@ -1,0 +1,18 @@
+/* Visitor, Access and GraphQL pages. */
+
+.sample-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.sample-links a { font-size: 0.9rem; }
+
+.ua-string { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; color: var(--muted); word-break: break-all; margin: 0 0 1rem; }
+
+.range-list { columns: 2; column-gap: 1.5rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; margin: 0; padding-left: 1.1rem; }
+
+.avatars img { border-radius: 50%; display: block; margin: 0 auto 0.25rem; }
+.avatars svg { display: block; margin: 0 auto 0.25rem; }
+
+.access-side { min-width: 0; }
+
+.example h3 { margin-top: 0; }
+.example .meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.75rem; }
+.example pre { margin: 0 0 0.75rem; max-height: 22rem; overflow: auto; }
+.example .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 0.25rem; }
