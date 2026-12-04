@@ -2,7 +2,88 @@
 
 {{define "title"}}Calendar{{end}}
 
+{{define "head"}}
+    <link rel="stylesheet" href="/css/forms.css">
+{{end}}
+
 {{define "content"}}
     <h1>Calendar</h1>
-    <p class="lead">This page is being built.</p>
+    <p class="lead">
+        The public holidays of {{.Country}}, including the Islamic feasts from the embedded Diyanet table, and a
+        business day calculator that skips weekends and holidays. Both forms are plain GET forms.
+    </p>
+    <div class="uses"><span class="tag">holidays</span></div>
+
+    <div class="grid grid-2">
+        <form class="card" method="GET" action="/calendar">
+            <h2>Business days</h2>
+            {{with .Calc.Error}}<div class="alert alert-error" role="alert">{{.}}</div>{{end}}
+            <div class="row">
+                <div class="field">
+                    <label for="date">Start date</label>
+                    <input type="date" id="date" name="date" value="{{.Calc.Date}}">
+                </div>
+                <div class="field">
+                    <label for="days">Business days to add</label>
+                    <input type="number" id="days" name="days" value="{{.Calc.Days}}" min="-3650" max="3650">
+                    <span class="hint">Negative numbers count backwards.</span>
+                </div>
+            </div>
+            <input type="hidden" name="year" value="{{.Year}}">
+            <button type="submit">Calculate</button>
+        </form>
+
+        <div class="card">
+            <h2>Answer</h2>
+            {{with .Calc.Result}}
+                <dl class="facts">
+                    <dt>Start date</dt>
+                    <dd>
+                        {{.Start}} ({{.Start.Weekday}}):
+                        {{if isHoliday .Start}}holiday, {{holidayName .Start}}{{else if isBusinessDay .Start}}business day{{else}}weekend{{end}}
+                    </dd>
+                    <dt>Result</dt>
+                    <dd>
+                        <strong>{{.End}}</strong> ({{.End.Weekday}}):
+                        {{if isHoliday .End}}holiday, {{holidayName .End}}{{else if isBusinessDay .End}}business day{{else}}weekend{{end}}
+                    </dd>
+                    <dt>Counted back</dt><dd>{{.Between}} business days from the start date to the result</dd>
+                </dl>
+            {{else}}
+                <p class="muted">Fix the form to see the answer.</p>
+            {{end}}
+        </div>
+    </div>
+
+    <form class="card" method="GET" action="/calendar">
+        <h2>Holidays of {{.Year}}</h2>
+        {{with .YearError}}<div class="alert alert-error" role="alert">{{.}}</div>{{end}}
+        <div class="row">
+            <div class="field">
+                <label for="year">Year</label>
+                <input type="number" id="year" name="year" value="{{.Year}}" min="{{.FirstYear}}" max="{{.LastYear}}">
+                <span class="hint">{{.FirstYear}} to {{.LastYear}}.</span>
+            </div>
+            <input type="hidden" name="date" value="{{.Calc.Date}}">
+            <input type="hidden" name="days" value="{{.Calc.Days}}">
+            <div class="field"><label>&nbsp;</label><button type="submit">Show year</button></div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Date</th><th>Day</th><th>Name</th><th>Local name</th><th>Kind</th></tr></thead>
+                <tbody>
+                    {{range .Holidays}}
+                        <tr>
+                            <td>{{.Date.Format "2006-01-02"}}</td>
+                            <td class="weekday">{{.Date.Weekday}}</td>
+                            <td>{{.Name}}{{if .IsObserved}} <span class="muted">(observed, falls on {{.ObservedFrom.Format "2006-01-02"}})</span>{{end}}</td>
+                            <td>{{.LocalName}}</td>
+                            <td>{{.Kind}}</td>
+                        </tr>
+                    {{end}}
+                </tbody>
+            </table>
+        </div>
+    </form>
 {{end}}
