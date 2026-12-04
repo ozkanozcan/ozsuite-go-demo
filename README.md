@@ -93,6 +93,34 @@ commit `.env`; only `.env.example` is in the repository). A page then sends only
 
 Cloudflare's IP ranges come from the list bundled with the package; nothing is downloaded at startup.
 
+## Public demo
+
+The demo runs publicly at <https://godemo.ozkanozcan.com>. It is the same application with `DEMO_PUBLIC=true`
+(off by default, so a local run behaves as described above):
+
+- Every provider runs against the dry-run recorder, even if credentials were set, and the pages say that sending
+  is disabled. GeoIP stays on the embedded test database; the log viewer and the scheduled downloads of the
+  Cloudflare ranges and the disposable domain list are off.
+- Inputs have maximum lengths, bodies are capped (64 KB, 1 MB spreadsheets of at most 200 rows checked by name
+  and content, 16 KB GraphQL requests, 2 KB query strings) and GraphQL queries have depth and complexity limits.
+  Visitors keep at most 50 posts (the oldest go first), 500 revisions and 50 redirect rules, and redirect targets
+  must be paths on this site.
+- The framework's throttle limits each client (by Fly's `Fly-Client-IP`) to 10 writes a minute, 30 image, export,
+  generator or GraphQL requests a minute and 300 requests a minute in all.
+- Every response carries `X-Robots-Tag: noindex, nofollow`, a Content-Security-Policy and the usual security
+  headers; `/robots.txt` disallows everything; every page shows a banner.
+- The SQLite database lives on the machine's ephemeral disk. `demo:start` migrates it fresh, seeds it and starts
+  the server on every boot, and the server resets it in process every 6 hours.
+
+It is deployed to Fly.io from this repository: the `Dockerfile` builds a static binary (the SQLite driver is pure
+Go) into a distroless image that runs as a non-root user and writes only to `/app/storage`, and `fly.toml`
+describes the app. The application key is never in the repository or the image:
+
+```shell
+fly secrets set APP_KEY="$(go run . key:generate --show)"
+fly deploy
+```
+
 ## Test keys and test data
 
 - **Captcha.** Without keys the app uses Cloudflare's documented Turnstile
