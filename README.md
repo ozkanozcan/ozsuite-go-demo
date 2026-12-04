@@ -15,7 +15,7 @@ application is [ozkanozcan/ozsuite-rust-demo](https://github.com/ozkanozcan/ozsu
 
 | Home | Access (bouncer, laratrust) |
 | --- | --- |
-| ![Home page with the package catalog](docs/screenshots/home.png) | ![Roles and abilities matrix](docs/screenshots/access.png) |
+| ![All 44 packages on the home page](docs/screenshots/all-packages.png) | ![Roles and abilities matrix](docs/screenshots/access.png) |
 
 | Insights (trend) | QR codes and barcodes |
 | --- | --- |
