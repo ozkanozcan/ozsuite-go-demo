@@ -2,7 +2,113 @@
 
 {{define "title"}}Notifications{{end}}
 
+{{define "head"}}<link rel="stylesheet" href="/css/integrations.css">{{end}}
+
 {{define "content"}}
     <h1>Notifications</h1>
-    <p class="lead">This page is being built.</p>
+    <p class="lead">
+        One demo notification goes out through the framework's notification system and the channel that each package
+        registers, and one demo email goes through the SendGrid mail transport. A provider without credentials in
+        <code>.env</code> receives the request on a loopback recorder instead, so you see exactly what it would get
+        and nothing is sent.
+    </p>
+    <div class="uses">
+        <span class="tag">telegram</span>
+        <span class="tag">whatsapp</span>
+        <span class="tag">twilio</span>
+        <span class="tag">netgsm</span>
+        <span class="tag">iletimerkezi</span>
+        <span class="tag">mutlucell</span>
+        <span class="tag">sendgrid</span>
+    </div>
+
+    <div class="grid grid-2">
+        <article class="card provider-card" id="notify">
+            <div class="provider-head"><h3>Send a notification</h3></div>
+            <p class="summary">
+                <code>notification.Send</code> builds the message of the chosen package channel and delivers it to the
+                recipient you name, on demand.
+            </p>
+            <form method="post" action="/notifications#notify">
+                {{csrfField}}
+                <div class="row">
+                    <div class="field">
+                        <label for="channel">Channel</label>
+                        <select id="channel" name="channel">
+                            {{$selected := .Notify.Channel}}
+                            {{range .Channels}}<option value="{{.Name}}"{{if eq .Name $selected}} selected{{end}}>{{.Name}}</option>{{end}}
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="recipient">Recipient</label>
+                        <input id="recipient" type="text" name="recipient" value="{{.Notify.Recipient}}">
+                        <span class="hint">A chat id for Telegram, a phone number for the others.</span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="text">Text</label>
+                    <textarea id="text" name="text">{{.Notify.Text}}</textarea>
+                </div>
+                <button type="submit">Send notification</button>
+            </form>
+            {{template "integrations.run" .NotifyRun}}
+        </article>
+
+        <article class="card provider-card" id="mail">
+            <div class="provider-head">
+                <h3>Send an email</h3>
+                {{if .SendGrid.Live}}<span class="badge live">live</span>{{else}}<span class="badge dry">dry-run</span>{{end}}
+            </div>
+            <p class="summary">
+                <code>mail.Use("sendgrid")</code> sends one email through the SendGrid transport, which posts it to the
+                v3 Mail Send API.
+            </p>
+            <form method="post" action="/notifications/mail#mail">
+                {{csrfField}}
+                <div class="field">
+                    <label for="mail-to">To</label>
+                    <input id="mail-to" type="email" name="to" value="{{.Mail.To}}">
+                </div>
+                <div class="field">
+                    <label for="mail-subject">Subject</label>
+                    <input id="mail-subject" type="text" name="subject" value="{{.Mail.Subject}}">
+                </div>
+                <div class="field">
+                    <label for="mail-body">Body</label>
+                    <textarea id="mail-body" name="body">{{.Mail.Body}}</textarea>
+                </div>
+                <button type="submit">Send email</button>
+            </form>
+            {{template "integrations.run" .MailRun}}
+        </article>
+    </div>
+
+    <h2 class="group-title">Nothing is sent by default</h2>
+    <div class="card">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Provider</th><th>Mode</th><th>Set these variables in <code>.env</code> to make it live</th></tr>
+                </thead>
+                <tbody>
+                    {{range .Channels}}
+                        <tr>
+                            <td><code>{{.Name}}</code></td>
+                            <td>{{if .Live}}<span class="badge live">live</span>{{else}}<span class="badge dry">dry-run</span>{{end}}</td>
+                            <td>{{range $i, $name := .Env}}{{if $i}}, {{end}}<code>{{$name}}</code>{{end}}</td>
+                        </tr>
+                    {{end}}
+                    <tr>
+                        <td><code>sendgrid</code></td>
+                        <td>{{if .SendGrid.Live}}<span class="badge live">live</span>{{else}}<span class="badge dry">dry-run</span>{{end}}</td>
+                        <td>{{range $i, $name := .SendGrid.Env}}{{if $i}}, {{end}}<code>{{$name}}</code>{{end}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="hint">
+            A live provider really sends when you submit a form, so use your own number or chat. Mail is sent through
+            SendGrid only for the form above; the application's default mailer stays <code>MAIL_MAILER</code>.
+        </p>
+    </div>
 {{end}}
