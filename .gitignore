@@ -1,0 +1,7 @@
+/app
+/ozsuite-laravel-go-demo
+.env
+/storage/app/*.sqlite
+/storage/app/*.sqlite-*
+/storage/framework/air
+/storage/framework/air-queue

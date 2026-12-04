@@ -1,0 +1,28 @@
+{{template "layout" .}}
+
+{{define "title"}}Home{{end}}
+
+{{define "content"}}
+    <h1>OzSuite for Laravel Go</h1>
+    <p class="lead">
+        One small Laravel Go application that installs all {{len .Packages}} OzSuite packages side by side and shows
+        how to use each of them: services, validation rules, view functions, middleware, notification channels,
+        mail transports, console commands and database tables.
+    </p>
+
+    {{range .Groups}}
+        <h2 class="group-title">{{.Title}}</h2>
+        <div class="grid grid-3">
+            {{range .Packages}}
+                <article class="card package">
+                    <h3>{{.Name}}</h3>
+                    <p>{{.Summary}}</p>
+                    <div class="links">
+                        <a href="{{.Page}}">See the demo</a>
+                        <a href="{{.DocsURL}}" rel="noopener">pkg.go.dev</a>
+                    </div>
+                </article>
+            {{end}}
+        </div>
+    {{end}}
+{{end}}
