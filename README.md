@@ -118,27 +118,43 @@ The demo runs publicly at <https://godemo.ozkanozcan.com>. It is the same applic
   host except the GraphQL endpoint and disallows everything on other hosts; `/sitemap.xml` and `/llms.txt` list
   the pages. Every page has a canonical link and Open Graph and Twitter tags; the home page also has JSON-LD.
 - Cloudflare Web Analytics (cookieless) loads when `DEMO_ANALYTICS_TOKEN` is set; the CSP then also allows its beacon.
-- The SQLite database lives on the instance's ephemeral disk. `demo:start` migrates it fresh, seeds it and starts
-  the server on every start, including a wake from scale to zero, and the server resets it in process every 6
-  hours.
+- The SQLite database lives on the container's ephemeral disk (a tmpfs). `demo:start` migrates it fresh, seeds it
+  and starts the server on every start, and the server resets it in process every 6 hours.
 
-It runs on [Laravel Cloud](https://cloud.laravel.com), built from this repository (a Flex 512 MiB instance with
-scale to zero, one replica, no database, cache or queue resource). Environment settings:
+It runs in a Docker container behind nginx and Cloudflare (visitor, Cloudflare proxy, nginx on the host,
+container on `127.0.0.1`). The `Dockerfile` builds the static binary
+(`CGO_ENABLED=0 go build -trimpath -ldflags="-s -w"`) and runs it as `./app demo:start` on a distroless
+`static` image, as the non-root user `65532`. Views, the GraphQL schema, the GeoIP test database, the migrations
+and the time zone data are inside the binary; the only files read from disk are `public/` (in the image). The
+image has no shell, so it has no `HEALTHCHECK`: probe `/up` from outside, which answers before the host check, the
+rate limits and any database query.
 
-| Setting | Value |
-| --- | --- |
-| Build command | `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o app .` (remove the pre-filled npm lines) |
-| Deploy commands | none (the database is created by the start command on each instance) |
-| Start command | `./app demo:start` |
-| Health checks | startup and readiness: custom endpoint `/up`; liveness: default |
-| Custom domain | `godemo.ozkanozcan.com`, added in the environment's network settings |
+```sh
+docker build -t ozsuite-go-demo .
+docker run -d --name ozsuite-go-demo --restart unless-stopped \
+  --read-only --cap-drop ALL --security-opt no-new-privileges \
+  --tmpfs /tmp --tmpfs /app/storage/app:uid=65532,gid=65532,mode=0700 \
+  -p 127.0.0.1:8080:8080 --env-file /etc/ozsuite-go-demo.env \
+  ozsuite-go-demo
+```
 
-Environment variables, next to the ones Cloud sets itself (`APP_KEY`, `APP_ENV`, `APP_DEBUG`, `APP_URL`, `PORT`,
-`LOG_CHANNEL`):
+Writable paths: `/app/storage/app` (the SQLite database and its `-wal` and `-shm` files; the directory must
+exist and belong to uid 65532, which the tmpfs options do) and `/tmp` (upload spool and the files the packages
+read from a path). Nothing else is written; the logs go to stderr (`LOG_CHANNEL` defaults to `stderr`). Instead of
+the tmpfs, `-v <volume>:/app/storage` also works, as the image holds the `storage/` skeleton owned by 65532.
+
+The framework reads `PORT` only on Laravel Cloud, and otherwise listens on `127.0.0.1:8000`. The image therefore
+sets `SERVER_HOST=0.0.0.0` and `SERVER_PORT=8080` (`EXPOSE 8080`); publish the port on loopback for nginx.
+
+Environment file, with a key made by `openssl rand -base64 32` (prefixed `base64:`) and never stored in the
+repository:
 
 ```ini
+APP_KEY=base64:<32 random bytes>
+APP_ENV=production
+APP_URL=https://godemo.ozkanozcan.com
 DEMO_PUBLIC=true
-DEMO_HOSTS=godemo.ozkanozcan.com,<environment>.laravel.cloud
+DEMO_HOSTS=godemo.ozkanozcan.com
 DEMO_ANALYTICS_TOKEN=<token>
 DATABASE_URL=sqlite:storage/app/demo.sqlite
 SESSION_DRIVER=database
@@ -150,9 +166,14 @@ MAIL_MAILER=log
 ```
 
 `DEMO_HOSTS` lists the hosts the application answers next to the host of `APP_URL`, comma separated (an entry may
-be `*.example.com`); the first entry is the canonical host, so keep the custom domain first. `DEMO_TRUSTED_PROXIES` replaces the proxies the public demo trusts, if the platform's ever
-change. The application key comes from Cloud and is never in the repository. The health route `/up` answers
-before the host check, the rate limits and any database query.
+be `*.example.com`); the first entry is the canonical host.
+
+Trusted proxies: `DEMO_TRUSTED_PROXIES` (comma separated addresses and CIDR networks) sets the proxies whose
+`X-Forwarded-*` headers are trusted. Left empty, the default is the private and loopback networks, which include
+the Docker bridge gateway nginx connects through, plus Cloudflare's ranges, so no setting is needed here. nginx
+must pass the chain on with `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;` and
+`proxy_set_header X-Forwarded-Proto $scheme;`. The client is then the last address in the chain that is not a
+trusted proxy, which is the address Cloudflare saw.
 
 ## Test keys and test data
 

@@ -1,0 +1,29 @@
+# Version control, editor and OS files
+.git
+.gitignore
+.DS_Store
+.air.toml
+
+# Secrets and local environment: the container gets its settings from env vars
+.env
+.env.*
+
+# Not needed to build or run the binary
+docs
+tests
+README.md
+LICENSE.md
+Dockerfile
+.dockerignore
+
+# Local build output and runtime data
+/app
+/ozsuite-go-demo
+node_modules
+storage/app/*.sqlite
+storage/app/*.sqlite-*
+storage/framework/air
+storage/framework/air-queue
+storage/framework/sessions/*
+!storage/**/.gitignore
+storage/logs/*
