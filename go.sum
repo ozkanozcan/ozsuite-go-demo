@@ -83,8 +83,8 @@ github.com/ozkanozcan/ozsuite-go/breadcrumbs v0.1.0 h1:MBbKNkzg/M9jU/8gwm0O5SfJK
 github.com/ozkanozcan/ozsuite-go/breadcrumbs v0.1.0/go.mod h1:NiVmBFG5PaHlQeG8GNk8+Y4PoGvQNQoTylNre6Wx+/0=
 github.com/ozkanozcan/ozsuite-go/browserdetect v0.1.0 h1:3KpQnx8q6nYli1PteHJ/4nHQ7Wi/wP28q2vROKthZH0=
 github.com/ozkanozcan/ozsuite-go/browserdetect v0.1.0/go.mod h1:ZVI0NrSl5dah9bCMD21JXNnaghKJf5J1v69uXQN5Dc4=
-github.com/ozkanozcan/ozsuite-go/captcha v0.2.0 h1:3JXejNN8Dxjpo5xI4l0P2jjaKhHbCn3JI+GcnEgk1WA=
-github.com/ozkanozcan/ozsuite-go/captcha v0.2.0/go.mod h1:onGYl/KByfZZeZSzLWH82kwFEwHgW0qBhc+aa7CrYMQ=
+github.com/ozkanozcan/ozsuite-go/captcha v0.2.1 h1:owqwdZD3kVERmT4MBOasJYqR0fPR4ASUSq1Z+nl4XMU=
+github.com/ozkanozcan/ozsuite-go/captcha v0.2.1/go.mod h1:onGYl/KByfZZeZSzLWH82kwFEwHgW0qBhc+aa7CrYMQ=
 github.com/ozkanozcan/ozsuite-go/cloudflare v0.1.0 h1:3hOga/Jl9RVSvuPLf3ZFITN7cnLZAzqt4JesX1T6pkI=
 github.com/ozkanozcan/ozsuite-go/cloudflare v0.1.0/go.mod h1:gBLYqON/ywA4LlBR0xii2Mw4OshV01OwOGvttBGZsR8=
 github.com/ozkanozcan/ozsuite-go/columnsortable v0.1.0 h1:0K+5Bs6vLJHgXwlFpaSRPgfOnDQeNpmOM+uAEOtBATs=
@@ -119,8 +119,8 @@ github.com/ozkanozcan/ozsuite-go/laravelgo/breadcrumbs v0.1.0 h1:vF1YofK2tQGdg/b
 github.com/ozkanozcan/ozsuite-go/laravelgo/breadcrumbs v0.1.0/go.mod h1:xh13g44I6OrqqzQYB1f0RGUuW1e1vS/fUZaROLoiD78=
 github.com/ozkanozcan/ozsuite-go/laravelgo/browserdetect v0.1.0 h1:agJiS5xlCqgxURCeQ/HTbS7aiqOMtABOjGjC2YHGzXk=
 github.com/ozkanozcan/ozsuite-go/laravelgo/browserdetect v0.1.0/go.mod h1:R/Hzlqy+VL/Jq9IYKvE/SrW9+tz40sACN8eqIMmygeU=
-github.com/ozkanozcan/ozsuite-go/laravelgo/captcha v0.2.0 h1:k828FQ4VMbQKhcgiVJGnSa5wpCdjUul8t2FA4UlaDy0=
-github.com/ozkanozcan/ozsuite-go/laravelgo/captcha v0.2.0/go.mod h1:jWOQuHLAvc1s7RD8GhlhrJV+AHOVOw2prUTrrGyuiEM=
+github.com/ozkanozcan/ozsuite-go/laravelgo/captcha v0.2.1 h1:HVNX+l2G+m5ojcpmBhK3X+jxYktwyGuHB+wA/SWoYa4=
+github.com/ozkanozcan/ozsuite-go/laravelgo/captcha v0.2.1/go.mod h1:JNQPHe/FTTZGB8FnpeMRw7TWT786eVJh/XvmyPCQEnU=
 github.com/ozkanozcan/ozsuite-go/laravelgo/cloudflare v0.1.0 h1:qG5WXroHRJXExvqEUb12Cl60mTaW+xeZNphtUqQzT9M=
 github.com/ozkanozcan/ozsuite-go/laravelgo/cloudflare v0.1.0/go.mod h1:m4cWNOZ9RoDWFL3y4HzXdvEirwEmiarLwiiMgGVUlnc=
 github.com/ozkanozcan/ozsuite-go/laravelgo/columnsortable v0.1.0 h1:bIwOL+b9i8Gde+1MlEijjT9nYKcij7JBjOhQ+cbbylU=
@@ -167,8 +167,8 @@ github.com/ozkanozcan/ozsuite-go/laravelgo/openai v0.1.0 h1:qIxOxsMBKvaS3U0HooMK
 github.com/ozkanozcan/ozsuite-go/laravelgo/openai v0.1.0/go.mod h1:BauET8k+FwktoWjteTDkEQpFgQZhHawEAhVtuoYogb4=
 github.com/ozkanozcan/ozsuite-go/laravelgo/paypal v0.1.0 h1:5HdpSGl7aJ/P2L5cDjBOAnJXoB3TI6RWspYdnVDmqPA=
 github.com/ozkanozcan/ozsuite-go/laravelgo/paypal v0.1.0/go.mod h1:/nBe8UlZG63zIU7znn6tj0qvi5KqrTxPIPP9+o+hWj4=
-github.com/ozkanozcan/ozsuite-go/laravelgo/purifier v0.1.0 h1:oDLcWDyp5B+klAmBoumf1V7yVCOSauF/mdJ+u7rjrJ8=
-github.com/ozkanozcan/ozsuite-go/laravelgo/purifier v0.1.0/go.mod h1:iRZzgpNs/O1d/CE/xmKGtRMHxS9X23npdRWhfhiSGvc=
+github.com/ozkanozcan/ozsuite-go/laravelgo/purifier v0.1.1 h1:gRU8qHb85GkAtVzR5DPydRPgn/kWMWSRxPxaAXrhQBA=
+github.com/ozkanozcan/ozsuite-go/laravelgo/purifier v0.1.1/go.mod h1:bjb7nPiyOvpzgZ8KZyALu/NuiC2z7IJ0N1OL7WvwwW0=
 github.com/ozkanozcan/ozsuite-go/laravelgo/qrcode v0.1.0 h1:pQUCrxidfq/EeYoaPVHoIN5A9fjDPG+49Ui3Y66SY04=
 github.com/ozkanozcan/ozsuite-go/laravelgo/qrcode v0.1.0/go.mod h1:5vVSpJ1ih2FxvKU+fGfRk1tcpXoszkU5dxPKprtuLtg=
 github.com/ozkanozcan/ozsuite-go/laravelgo/querycache v0.1.0 h1:xMR2gJUtp8DYAYwVlUGN7oOOzGaSq4z+FrNGX51QUrU=
@@ -183,8 +183,8 @@ github.com/ozkanozcan/ozsuite-go/laravelgo/sendgrid v0.1.0 h1:PNjzJtkthUqBHoyL6V
 github.com/ozkanozcan/ozsuite-go/laravelgo/sendgrid v0.1.0/go.mod h1:YPBbv1cXpa9Ghuq2wTW/U3HE2CrIax8vg21GCBspHAQ=
 github.com/ozkanozcan/ozsuite-go/laravelgo/slug v0.1.0 h1:jRBFiYVQXHXkiEjx0D95BuZaY4vAeF0N4O3U6wU+5qw=
 github.com/ozkanozcan/ozsuite-go/laravelgo/slug v0.1.0/go.mod h1:I0QvrwqE7B7+CrcshGGQomQ+WmaJkif/BxDtYESof8Y=
-github.com/ozkanozcan/ozsuite-go/laravelgo/telegram v0.2.0 h1:R8eszT8tWaPne59GyKtl5/6jml6nNwuFUeoAYcX55xE=
-github.com/ozkanozcan/ozsuite-go/laravelgo/telegram v0.2.0/go.mod h1:vNu76oLF7tpPBy219j/tXN6sSvdQ04z4qAqCkBjW4Ls=
+github.com/ozkanozcan/ozsuite-go/laravelgo/telegram v0.2.1 h1:GaV3yTVoVbXYisMqOE0z0XR+L4kA7KI77seVnUL+7mM=
+github.com/ozkanozcan/ozsuite-go/laravelgo/telegram v0.2.1/go.mod h1:mq/eD+/VzxNwAg+2i2ZBSBpILJd+55eBC0GamtnefxI=
 github.com/ozkanozcan/ozsuite-go/laravelgo/trend v0.1.0 h1:iifAsMAhyqZBHJU1nN2e6Kym3W5P4aO4PESoIn9vaCI=
 github.com/ozkanozcan/ozsuite-go/laravelgo/trend v0.1.0/go.mod h1:7pXQ3wYYsZ8Un/Aap4q52uQ1oZ3fYxOaKUd2mMj8u/I=
 github.com/ozkanozcan/ozsuite-go/laravelgo/turkiye v0.1.0 h1:cuSKt3RSwvZ4eae85vjNAbN4BLX4lnUoKCRcP+4CQhE=
@@ -219,8 +219,8 @@ github.com/ozkanozcan/ozsuite-go/openai v0.1.0 h1:S+OV8vi63j44/yTdr8XLaRt94pLf2C
 github.com/ozkanozcan/ozsuite-go/openai v0.1.0/go.mod h1:MvOEKK0dph2wDzUUburyrj2xPwpXaBf2de3N2qyOYB0=
 github.com/ozkanozcan/ozsuite-go/paypal v0.1.0 h1:Wq5O/7YPTb9TSRZclbkQwwPH1Ncs37PsVg2unv0NlS4=
 github.com/ozkanozcan/ozsuite-go/paypal v0.1.0/go.mod h1:0fr5fzMqlXNTF9V6elQrbXZ/beehtROOc4K6c9UOWjw=
-github.com/ozkanozcan/ozsuite-go/purifier v0.1.0 h1:xcNVZxs/HXh1lGnCktH9Y2hV8hVpBTqOnKgcvRt+1aE=
-github.com/ozkanozcan/ozsuite-go/purifier v0.1.0/go.mod h1:5onxbeFeCxH+jR5uhhV3VqyiBP6FdVtoIS3pNy6Ky+E=
+github.com/ozkanozcan/ozsuite-go/purifier v0.1.1 h1:+dUa7cIatkK1dnzw4PFJOPKYfKGuHHMQBPlfQISWEyE=
+github.com/ozkanozcan/ozsuite-go/purifier v0.1.1/go.mod h1:5onxbeFeCxH+jR5uhhV3VqyiBP6FdVtoIS3pNy6Ky+E=
 github.com/ozkanozcan/ozsuite-go/qrcode v0.1.0 h1:QmQziZI7bBzA4SkyfHxIV7es+bB+dDrhgDn33Q71Yps=
 github.com/ozkanozcan/ozsuite-go/qrcode v0.1.0/go.mod h1:o2mqr+GZj+dbmHKyEFyZKDLYlSogGg3drv8h0URDSIA=
 github.com/ozkanozcan/ozsuite-go/querycache v0.1.0 h1:NWi92hpl9c3Qt54xQAmtyS3pZse5OVHV5Vuax8gN9Pk=
@@ -235,8 +235,8 @@ github.com/ozkanozcan/ozsuite-go/sendgrid v0.1.0 h1:cKQH5gUILICtXBce5ON/EBgiWOk8
 github.com/ozkanozcan/ozsuite-go/sendgrid v0.1.0/go.mod h1:pC9atjA1qh82nvm+PUX2ZooydOKDEiIrwA0ta3B7NBI=
 github.com/ozkanozcan/ozsuite-go/slug v0.1.0 h1:j4AreEHflh3LvcMJkYsQIm487oMKoPisd3bitTMdsZ8=
 github.com/ozkanozcan/ozsuite-go/slug v0.1.0/go.mod h1:QP+0VXdH7fACZBkGU6iUG6VsICWADS/iV/Z5BCSI5s4=
-github.com/ozkanozcan/ozsuite-go/telegram v0.2.0 h1:h2nOMZ2TRWE7Fq/hk15XbMU2KHA0+gDFsLomzRzdXtA=
-github.com/ozkanozcan/ozsuite-go/telegram v0.2.0/go.mod h1:mFpZf2LzIbe6TwLfNaMvobLNYq/KeOk23QvS0tygYKE=
+github.com/ozkanozcan/ozsuite-go/telegram v0.2.1 h1:/35GIuUpgAnN7rvkTD9iZZd5arddS8tpzc0MsDAeDWM=
+github.com/ozkanozcan/ozsuite-go/telegram v0.2.1/go.mod h1:mFpZf2LzIbe6TwLfNaMvobLNYq/KeOk23QvS0tygYKE=
 github.com/ozkanozcan/ozsuite-go/trend v0.1.0 h1:4jROZ++QicqFDSqOXjff68frs14Als8BZxBaoK/USQA=
 github.com/ozkanozcan/ozsuite-go/trend v0.1.0/go.mod h1:PY1l0V79O5hH6nXkQ108LZR2zr1NJqJs6c56Ovl09is=
 github.com/ozkanozcan/ozsuite-go/turkiye v0.1.0 h1:H1WjOUsPx7bc4nshPl4+YbC9VAkXOTPJ/DjRTQfqegY=

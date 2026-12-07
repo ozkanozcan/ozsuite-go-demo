@@ -13,7 +13,7 @@ require (
 	github.com/ozkanozcan/ozsuite-go/laravelgo/bouncer v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/breadcrumbs v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/browserdetect v0.1.0
-	github.com/ozkanozcan/ozsuite-go/laravelgo/captcha v0.2.0
+	github.com/ozkanozcan/ozsuite-go/laravelgo/captcha v0.2.1
 	github.com/ozkanozcan/ozsuite-go/laravelgo/cloudflare v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/columnsortable v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/crosssearch v0.1.0
@@ -37,7 +37,7 @@ require (
 	github.com/ozkanozcan/ozsuite-go/laravelgo/netgsm v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/openai v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/paypal v0.1.0
-	github.com/ozkanozcan/ozsuite-go/laravelgo/purifier v0.1.0
+	github.com/ozkanozcan/ozsuite-go/laravelgo/purifier v0.1.1
 	github.com/ozkanozcan/ozsuite-go/laravelgo/qrcode v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/querycache v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/redirects v0.1.0
@@ -45,7 +45,7 @@ require (
 	github.com/ozkanozcan/ozsuite-go/laravelgo/seedgen v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/sendgrid v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/slug v0.1.0
-	github.com/ozkanozcan/ozsuite-go/laravelgo/telegram v0.2.0
+	github.com/ozkanozcan/ozsuite-go/laravelgo/telegram v0.2.1
 	github.com/ozkanozcan/ozsuite-go/laravelgo/trend v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/turkiye v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/twilio v0.1.0
@@ -86,7 +86,7 @@ require (
 	github.com/ozkanozcan/ozsuite-go/bouncer v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/breadcrumbs v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/browserdetect v0.1.0 // indirect
-	github.com/ozkanozcan/ozsuite-go/captcha v0.2.0 // indirect
+	github.com/ozkanozcan/ozsuite-go/captcha v0.2.1 // indirect
 	github.com/ozkanozcan/ozsuite-go/columnsortable v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/crosssearch v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/disposableemail v0.1.0 // indirect
@@ -107,14 +107,14 @@ require (
 	github.com/ozkanozcan/ozsuite-go/netgsm v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/openai v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/paypal v0.1.0 // indirect
-	github.com/ozkanozcan/ozsuite-go/purifier v0.1.0 // indirect
+	github.com/ozkanozcan/ozsuite-go/purifier v0.1.1 // indirect
 	github.com/ozkanozcan/ozsuite-go/querycache v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/redirects v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/revisionable v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/seedgen v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/sendgrid v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/slug v0.1.0 // indirect
-	github.com/ozkanozcan/ozsuite-go/telegram v0.2.0 // indirect
+	github.com/ozkanozcan/ozsuite-go/telegram v0.2.1 // indirect
 	github.com/ozkanozcan/ozsuite-go/trend v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/twilio v0.1.0 // indirect
 	github.com/ozkanozcan/ozsuite-go/whatsapp v0.2.0 // indirect
