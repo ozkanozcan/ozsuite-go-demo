@@ -97,6 +97,11 @@ func buildRow(ctx context.Context, u models.User) (Row, error) {
 // packages who it is.
 type Member models.User
 
+// Member is a defined type, so it does not inherit User's methods: these keep it an auth.Authenticatable.
+func (m Member) AuthIdentifier() string    { return models.User(m).AuthIdentifier() }
+func (m Member) AuthPassword() string      { return models.User(m).AuthPassword() }
+func (m Member) AuthRememberToken() string { return models.User(m).AuthRememberToken() }
+
 // TableName keeps Member on the users table.
 func (Member) TableName() string { return "users" }
 

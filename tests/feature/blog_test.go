@@ -139,7 +139,7 @@ func TestIndexSortsByTheQueryString(t *testing.T) {
 	desc.AssertSeeInOrder("Şehirler ve İlçeler", "İstanbul&#39;da Bir Gün").AssertDontSee("A Draft Post")
 
 	// A column the model does not allow is ignored: the default order (id, newest first) applies.
-	c.Get("/posts?sort=body&direction=asc").AssertOK().AssertSee(`order by "posts"."id" desc`).AssertDontSee(`"posts"."body"`)
+	c.Get("/posts?sort=body&direction=asc").AssertOK().AssertSee(`order by "posts"."id" desc`).AssertDontSee(`order by "posts"."body"`)
 	c.Get("/posts?sort=title;drop&direction=asc").AssertOK().AssertSee(`order by "posts"."id" desc`)
 }
 

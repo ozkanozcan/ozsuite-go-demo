@@ -17,18 +17,18 @@ require (
 	github.com/ozkanozcan/ozsuite-go/laravelgo/cloudflare v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/columnsortable v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/crosssearch v0.1.0
-	github.com/ozkanozcan/ozsuite-go/laravelgo/disposableemail v0.1.0
+	github.com/ozkanozcan/ozsuite-go/laravelgo/disposableemail v0.1.1
 	github.com/ozkanozcan/ozsuite-go/laravelgo/fastexcel v0.1.0
-	github.com/ozkanozcan/ozsuite-go/laravelgo/geocoder v0.1.0
+	github.com/ozkanozcan/ozsuite-go/laravelgo/geocoder v0.1.1
 	github.com/ozkanozcan/ozsuite-go/laravelgo/geoip v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/hashids v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/holidays v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/iletimerkezi v0.1.0
-	github.com/ozkanozcan/ozsuite-go/laravelgo/laratrust v0.1.0
-	github.com/ozkanozcan/ozsuite-go/laravelgo/lighthouse v0.1.0
+	github.com/ozkanozcan/ozsuite-go/laravelgo/laratrust v0.1.1
+	github.com/ozkanozcan/ozsuite-go/laravelgo/lighthouse v0.2.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/localization v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/logfake v0.1.0
-	github.com/ozkanozcan/ozsuite-go/laravelgo/logviewer v0.1.0
+	github.com/ozkanozcan/ozsuite-go/laravelgo/logviewer v0.1.1
 	github.com/ozkanozcan/ozsuite-go/laravelgo/migrationgen v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/modelfilter v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/mollie v0.1.0
@@ -39,7 +39,7 @@ require (
 	github.com/ozkanozcan/ozsuite-go/laravelgo/paypal v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/purifier v0.1.1
 	github.com/ozkanozcan/ozsuite-go/laravelgo/qrcode v0.1.0
-	github.com/ozkanozcan/ozsuite-go/laravelgo/querycache v0.1.0
+	github.com/ozkanozcan/ozsuite-go/laravelgo/querycache v0.1.1
 	github.com/ozkanozcan/ozsuite-go/laravelgo/redirects v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/revisionable v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/seedgen v0.1.0
@@ -54,7 +54,7 @@ require (
 	github.com/ozkanozcan/ozsuite-go/lighthouse v0.1.0
 	github.com/ozkanozcan/ozsuite-go/qrcode v0.1.0
 	github.com/ozkanozcan/ozsuite-go/turkiye v0.1.0
-	go.laravel.com v0.1.2
+	go.laravel.com v0.3.0
 )
 
 require (

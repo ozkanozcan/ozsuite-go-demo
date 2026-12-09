@@ -9,7 +9,7 @@ helpers, model hooks, notification channels, a mail transport, console commands 
 OzSuite packages are community packages, not official Laravel packages. The Laravel Rust counterpart of this
 application is [ozkanozcan/ozsuite-rust-demo](https://github.com/ozkanozcan/ozsuite-rust-demo).
 
-> Laravel Go (`go.laravel.com` v0.1.2) and the OzSuite packages are in beta. APIs may change before 1.0.
+> Laravel Go (`go.laravel.com` v0.3.0) and the OzSuite packages are in beta. APIs may change before 1.0.
 
 Live demo: [https://godemo.ozkanozcan.com](https://godemo.ozkanozcan.com)
 
