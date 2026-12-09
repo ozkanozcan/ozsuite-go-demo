@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   test:
-    name: Laravel Go v0.3.0, 44 OzSuite adapters
+    name: Laravel Go v0.3.0, 45 OzSuite adapters
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

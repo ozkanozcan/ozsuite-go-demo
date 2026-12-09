@@ -10,8 +10,8 @@ import (
 )
 
 func TestTheCatalogListsEveryPackage(t *testing.T) {
-	if got := len(ozsuite.Catalog); got != 44 {
-		t.Fatalf("the catalog lists %d packages, want 44", got)
+	if got := len(ozsuite.Catalog); got != 45 {
+		t.Fatalf("the catalog lists %d packages, want 45", got)
 	}
 
 	res := tests.New(t).Get("/").AssertOK()

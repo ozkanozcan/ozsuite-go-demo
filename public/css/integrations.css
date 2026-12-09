@@ -11,3 +11,8 @@
 .env-list { margin: 0; padding-left: 1.1rem; }
 .env-list li { margin: 0.1rem 0; }
 .env-list code { white-space: nowrap; }
+
+/* Web Push: the buttons of the subscribe card and its status line. */
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+.actions button:disabled { opacity: 0.5; cursor: not-allowed; }
+.push-status { min-height: 1.4rem; margin: 0.5rem 0 0; font-size: 0.93rem; }

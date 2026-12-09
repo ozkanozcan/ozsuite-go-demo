@@ -49,11 +49,13 @@ require (
 	github.com/ozkanozcan/ozsuite-go/laravelgo/trend v0.1.1
 	github.com/ozkanozcan/ozsuite-go/laravelgo/turkiye v0.1.1
 	github.com/ozkanozcan/ozsuite-go/laravelgo/twilio v0.1.1
+	github.com/ozkanozcan/ozsuite-go/laravelgo/webpush v0.1.0
 	github.com/ozkanozcan/ozsuite-go/laravelgo/whatsapp v0.2.1
 	github.com/ozkanozcan/ozsuite-go/laravelgo/xssprotection v0.1.1
 	github.com/ozkanozcan/ozsuite-go/lighthouse v0.1.0
 	github.com/ozkanozcan/ozsuite-go/qrcode v0.1.0
 	github.com/ozkanozcan/ozsuite-go/turkiye v0.1.0
+	github.com/ozkanozcan/ozsuite-go/webpush v0.1.0
 	go.laravel.com v0.3.0
 )
 

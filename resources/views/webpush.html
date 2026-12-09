@@ -1,0 +1,147 @@
+{{template "layout" .}}
+
+{{define "title"}}Web Push{{end}}
+
+{{define "head"}}
+    <link rel="stylesheet" href="/css/integrations.css?v={{assetVersion}}">
+    <script src="/js/webpush.js?v={{assetVersion}}" defer></script>
+{{end}}
+
+{{define "content"}}
+    <h1>Web Push</h1>
+    <p class="lead">
+        A notification that reaches a browser even when the site is closed. The browser gives the application a push
+        subscription, the <code>webpush</code> package encrypts the message for it and signs the request with the
+        application's VAPID key, and the browser's push service delivers it to a service worker. This page uses the
+        framework's notification system: <code>notification.Send</code> builds the message and the package's channel
+        sends it to every subscription of the visitor.
+    </p>
+    <div class="uses">
+        <span class="tag">webpush</span>
+    </div>
+
+    {{if .Public}}
+        <div class="alert alert-warn" role="note">
+            Subscribing and sending are disabled on the public demo: a push goes through the browser vendor's push
+            service, so nothing would stay on this server. Run the demo locally to try it.
+        </div>
+    {{end}}
+
+    <div class="grid grid-2">
+        <article class="card provider-card" id="webpush-demo"
+                 data-ready="{{if and .Configured (not .Public)}}true{{else}}false{{end}}"
+                 data-public-key="{{.PublicKey}}"
+                 data-csrf="{{csrfToken}}">
+            <div class="provider-head">
+                <h3>This browser</h3>
+                {{if .Configured}}<span class="badge live">VAPID keys set</span>{{else}}<span class="badge dry">VAPID keys missing</span>{{end}}
+            </div>
+            <p class="summary">
+                The subscription belongs to you as a visitor: the demo has no sign-in, so your session remembers a random
+                key and the subscriptions are stored against it in the <code>push_subscriptions</code> table.
+            </p>
+            {{if not .Configured}}
+                <div class="alert alert-warn" role="note">
+                    {{.Problem}} The buttons stay disabled until the application has a key pair. Generate one and restart:
+                    <pre><code>go run . webpush:vapid</code></pre>
+                    The command writes <code>VAPID_PUBLIC_KEY</code> and <code>VAPID_PRIVATE_KEY</code> to
+                    <code>.env</code>. Keep them: every stored subscription is tied to the public key.
+                </div>
+            {{end}}
+            <p class="hint" id="webpush-support" hidden>This browser does not support service workers or push messages.</p>
+            <div class="actions">
+                <button type="button" id="webpush-subscribe" disabled>Subscribe this browser</button>
+                <button type="button" id="webpush-send" class="secondary button" disabled>Send me a test notification</button>
+                <button type="button" id="webpush-unsubscribe" class="secondary button" disabled>Unsubscribe</button>
+            </div>
+            <p class="hint">
+                The browser asks for permission when you subscribe. Subscribing needs a secure origin: https, or
+                <code>localhost</code>, which is how the local demo runs.
+            </p>
+            <p id="webpush-status" class="push-status" role="status" aria-live="polite"></p>
+            <div id="webpush-results" class="run" hidden>
+                <h4>Result per subscription</h4>
+                <ul id="webpush-result-list" class="env-list"></ul>
+            </div>
+        </article>
+
+        <article class="card provider-card">
+            <div class="provider-head"><h3>Your subscriptions</h3></div>
+            {{if .Subscriptions}}
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Id</th><th>Endpoint</th><th>Encoding</th><th>Stored</th></tr></thead>
+                        <tbody>
+                            {{range .Subscriptions}}
+                                <tr><td>{{.ID}}</td><td><code>{{.Endpoint}}</code></td><td>{{.Encoding}}</td><td>{{.Created}}</td></tr>
+                            {{end}}
+                        </tbody>
+                    </table>
+                </div>
+                <p class="hint">The rest of an endpoint is a secret that lets anyone push to the browser, so the page never shows it.</p>
+            {{else}}
+                <p class="summary">No subscription yet. Subscribe this browser to add one.</p>
+            {{end}}
+            <h4>VAPID subject</h4>
+            <p><code>{{if .Subject}}{{.Subject}}{{else}}not set{{end}}</code></p>
+            <p class="hint">Set by <code>VAPID_SUBJECT</code>, or <code>APP_URL</code> when it is empty. Apple's push service rejects tokens without a valid one.</p>
+        </article>
+    </div>
+
+    <h2 class="group-title">How it is wired</h2>
+    <div class="grid grid-2">
+        <section class="card">
+            <h3>Go</h3>
+<pre><code>// ozsuite/area_integrations.go
+webpush.New()
+
+// models/visitor.go
+func (v Visitor) WebPushRoute() webpush.Route {
+	return webpush.RouteFor(&amp;v)
+}
+
+// the subscribe route
+webpush.UpdatePushSubscription(r, &amp;visitor,
+	form.Endpoint, form.Keys.P256DH, form.Keys.Auth, form.ContentEncoding)
+
+// the send route
+notification.Send(r, notifications.PushDemo{...},
+	notification.Routes{webpush.ChannelName: visitor.WebPushRoute()})</code></pre>
+        </section>
+        <section class="card">
+            <h3>Browser</h3>
+<pre><code>// public/webpush-sw.js
+self.addEventListener('push', (event) => {
+  const n = event.data.json()
+  event.waitUntil(self.registration.showNotification(n.title, n))
+})
+
+// public/js/webpush.js
+const registration = await navigator.serviceWorker.register('/webpush-sw.js')
+const subscription = await registration.pushManager.subscribe({
+  userVisibleOnly: true,
+  applicationServerKey: publicKey,
+})</code></pre>
+        </section>
+    </div>
+
+    <h2 class="group-title">Settings</h2>
+    <div class="card">
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
+                <tbody>
+                    <tr><td><code>VAPID_PUBLIC_KEY</code>, <code>VAPID_PRIVATE_KEY</code></td><td>The key pair. <code>go run . webpush:vapid</code> creates and saves it.</td></tr>
+                    <tr><td><code>VAPID_SUBJECT</code></td><td>A contact URL or <code>mailto:</code> address; <code>APP_URL</code> when empty.</td></tr>
+                    <tr><td><code>VAPID_PEM_FILE</code></td><td>A PEM private key instead of the two keys above.</td></tr>
+                    <tr><td><code>WEBPUSH_DB_TABLE</code>, <code>WEBPUSH_DB_CONNECTION</code></td><td>Where the subscriptions are stored.</td></tr>
+                    <tr><td><code>WEBPUSH_AUTOMATIC_PADDING</code></td><td><code>true</code>, <code>false</code> or a byte count.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="hint">
+            Without keys the application still starts: every send fails with a clear error, as in the PHP package,
+            and nothing is sent to a push service until you subscribe a browser and press the send button.
+        </p>
+    </div>
+{{end}}

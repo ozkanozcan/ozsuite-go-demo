@@ -191,6 +191,8 @@ github.com/ozkanozcan/ozsuite-go/laravelgo/turkiye v0.1.1 h1:Rsa94sLHxKN1WQi4jSz
 github.com/ozkanozcan/ozsuite-go/laravelgo/turkiye v0.1.1/go.mod h1:KNLyR6mYfJIIXort0Gjmuv5XcVSTO7jREgtAhV85CeA=
 github.com/ozkanozcan/ozsuite-go/laravelgo/twilio v0.1.1 h1:qoe2bt879/gOF1FpozRNmi5aIF+cAutJc5BhETvLnDA=
 github.com/ozkanozcan/ozsuite-go/laravelgo/twilio v0.1.1/go.mod h1:gc6roblQrGlNSZQU/DTyGt4Bidrj3vfGKrpeVfeaueE=
+github.com/ozkanozcan/ozsuite-go/laravelgo/webpush v0.1.0 h1:E9g7D+q84mq+pBlmaMz/j/80YNSkNlmX7jaKFAqIQYU=
+github.com/ozkanozcan/ozsuite-go/laravelgo/webpush v0.1.0/go.mod h1:aPkPctzzhy+OMFoLlwxqkvr8+POAk0uMaB1fspkwP+A=
 github.com/ozkanozcan/ozsuite-go/laravelgo/whatsapp v0.2.1 h1:2r5j9uGWB+oc6sPbhPzj1FjDgWEJtnCgUK4dvTNB6sw=
 github.com/ozkanozcan/ozsuite-go/laravelgo/whatsapp v0.2.1/go.mod h1:zj0P6480RIYY2JwDVMTw/VPQAo7bDpZId9gaetgf3tM=
 github.com/ozkanozcan/ozsuite-go/laravelgo/xssprotection v0.1.1 h1:BQ4GbUVUUtOrd3GqO5VzNOybvAZ7sZ7/Y40zW3msHqc=
@@ -243,6 +245,8 @@ github.com/ozkanozcan/ozsuite-go/turkiye v0.1.0 h1:H1WjOUsPx7bc4nshPl4+YbC9VAkXO
 github.com/ozkanozcan/ozsuite-go/turkiye v0.1.0/go.mod h1:SQvi/+ejL838GtdjlHQD5oPhdbojRUplKd44mL4Ek+Y=
 github.com/ozkanozcan/ozsuite-go/twilio v0.1.0 h1:KurO0xBX+udFRRhEZ/qSfbv474JEhg/KOdTO4nOyNCE=
 github.com/ozkanozcan/ozsuite-go/twilio v0.1.0/go.mod h1:ps/X3slUPylE0vadq8RQI92WiVXXNXd9bG0FSiP1sW0=
+github.com/ozkanozcan/ozsuite-go/webpush v0.1.0 h1:usiVX+JRrvGXC7KlUbR1qScPRV/Xvw+0Bts0Ted/t+8=
+github.com/ozkanozcan/ozsuite-go/webpush v0.1.0/go.mod h1:nEYJbzgZ7zOojKinxdDO/BkOGw4FtmrzEMy9Ls8iaeo=
 github.com/ozkanozcan/ozsuite-go/whatsapp v0.2.0 h1:CA646kQ2aEc6Z8zVOg9vZrgFOgyumMDjeDfdbcDlpPQ=
 github.com/ozkanozcan/ozsuite-go/whatsapp v0.2.0/go.mod h1:zIQYNEwMXO2Re8+o7iEs9Sn3LoqQzOhK9VddRoDS+98=
 github.com/ozkanozcan/ozsuite-go/xssprotection v0.1.0 h1:sFaEsU/6fce7HfE9TV0nO4ECBvuDr+cv8FYdg92VLzg=

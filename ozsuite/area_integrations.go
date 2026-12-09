@@ -14,10 +14,11 @@ import (
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/sendgrid"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/telegram"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/twilio"
+	"github.com/ozkanozcan/ozsuite-go/laravelgo/webpush"
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/whatsapp"
 )
 
-// integrationsPackages returns the packages of the Payments and APIs and Notifications pages, configured for the demo.
+// integrationsPackages returns the packages of the Payments and APIs, Notifications and Web Push pages, configured for the demo.
 func integrationsPackages(d *Demo) []laravel.Package {
 	return []laravel.Package{
 		mollie.New(d.mollie),
@@ -31,6 +32,8 @@ func integrationsPackages(d *Demo) []laravel.Package {
 		iletimerkezi.New(d.iletimerkezi),
 		mutlucell.New(d.mutlucell),
 		sendgrid.New(d.sendgrid),
+		webpush.New(),
+		pushResultsPackage{},
 	}
 }
 

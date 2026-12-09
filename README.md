@@ -1,7 +1,7 @@
 # OzSuite Go demo
 
 A small showcase application for **OzSuite for Go**, a family of open-source packages for
-[Laravel Go](https://laravel.com/go) by Özkan Özcan. It installs all 44 Laravel Go adapters of
+[Laravel Go](https://laravel.com/go) by Özkan Özcan. It installs all 45 Laravel Go adapters of
 [ozkanozcan/ozsuite-go](https://github.com/ozkanozcan/ozsuite-go) in one real application, proves they work
 together, and shows how to use each of them: services, validation rules, view functions, middleware, route
 helpers, model hooks, notification channels, a mail transport, console commands and database tables.
@@ -17,7 +17,7 @@ Live demo: [https://godemo.ozkanozcan.com](https://godemo.ozkanozcan.com)
 
 | Home | Access (bouncer, laratrust) |
 | --- | --- |
-| ![All 44 packages on the home page](docs/screenshots/all-packages.png) | ![Roles and abilities matrix](docs/screenshots/access.png) |
+| ![All 45 packages on the home page](docs/screenshots/all-packages.png) | ![Roles and abilities matrix](docs/screenshots/access.png) |
 
 | Insights (trend) | QR codes and barcodes |
 | --- | --- |
@@ -63,6 +63,7 @@ too.
 | GraphQL: example queries against the `/graphql` endpoint and their results | `/graphql-examples` | lighthouse |
 | Payments and APIs: a Mollie payment, a PayPal order, an OpenAI request, geocoding | `/payments` | mollie, paypal, openai, geocoder |
 | Notifications and mail: a demo message through each channel, a demo email through SendGrid | `/notifications` | telegram, whatsapp, twilio, netgsm, iletimerkezi, mutlucell, sendgrid |
+| Web Push: subscribe this browser, send it an encrypted test notification through the `webpush` channel, unsubscribe | `/webpush` | webpush |
 | Developer: a seeder and a migration generated from the live database, the log viewer, the fake logger | `/developer` | seedgen, migrationgen, logviewer, logfake |
 
 Every page also uses breadcrumbs: the layout calls the `breadcrumbs` and `breadcrumbsJsonLd` view functions,
@@ -92,6 +93,11 @@ commit `.env`; only `.env.example` is in the repository). A page then sends only
 | iletimerkezi | `ILETIMERKEZI_KEY`, `ILETIMERKEZI_HASH`, `ILETIMERKEZI_SENDER` |
 | mutlucell | `MUTLUCELL_USERNAME`, `MUTLUCELL_PASSWORD`, `MUTLUCELL_ORIGINATOR` |
 | sendgrid | `SENDGRID_API_KEY` |
+| webpush | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` (create them with `go run . webpush:vapid`), optionally `VAPID_SUBJECT` |
+
+Web Push is the one package without a dry-run recorder: a push subscription belongs to a real browser and its
+vendor's push service, so the Web Push page sends nothing until you subscribe your own browser and press its send
+button. Without VAPID keys the page explains how to create them and its buttons stay disabled.
 
 Cloudflare's IP ranges come from the list bundled with the package; nothing is downloaded at startup.
 
@@ -101,7 +107,8 @@ The demo runs publicly at <https://godemo.ozkanozcan.com>. It is the same applic
 (off by default, so a local run behaves as described above):
 
 - Every provider runs against the dry-run recorder, even if credentials were set, and the pages say that sending
-  is disabled. GeoIP stays on the embedded test database; the log viewer and the scheduled downloads of the
+  is disabled. The Web Push page refuses to subscribe or send, because the server would post to endpoints that
+  visitors choose. GeoIP stays on the embedded test database; the log viewer and the scheduled downloads of the
   Cloudflare ranges and the disposable domain list are off.
 - Inputs have maximum lengths, bodies are capped (64 KB, 1 MB spreadsheets of at most 200 rows checked by name
   and content, 16 KB GraphQL requests, 2 KB query strings) and GraphQL queries have depth and complexity limits.
@@ -204,7 +211,7 @@ gofmt -l .
 ```
 
 The feature tests boot the application with the framework's testing client (`laraveltest`) on an in-memory
-SQLite database. They check that every page answers 200 and that each of the 44 packages works through its page
+SQLite database. They check that every page answers 200 and that each of the 45 packages works through its page
 or its service: Turkish slugs (`Çalışma Şekli` becomes `calisma-sekli`), Hashids round trips, the Turkish
 holidays of 2026 (including 2026-03-20), captcha answers, the 301 of `/old-post`, the GeoIP test addresses, the
 role matrix, GraphQL queries, the exact provider request of every payment, API and notification call, log lines
@@ -216,7 +223,8 @@ through logfake, and more. No test touches the network: providers answer from th
 - `ozsuite/`: the package list (`packages.go` and one `area_*.go` per group of pages), the catalog of the home
   page, the breadcrumb definitions, the navigation and the dry-run recorder with the demo defaults.
 - `routes/`: one file per group of pages; `handlers/`: one package per resource.
-- `models/`: `User`, `Post` (slug hooks, revisions) and `Category` (nested set).
+- `models/`: `User`, `Post` (slug hooks, revisions), `Category` (nested set) and `Visitor` (the notifiable of the Web
+  Push page, kept in the session).
 - `notifications/`, `integrations/`: the demo notification and mail, and the capture of recorded requests.
 - `database/`: migrations and the demo seeders.
 - `resources/views/`: the views; `resources/geoip/`, `resources/graphql/`: embedded test data; `public/`: CSS and

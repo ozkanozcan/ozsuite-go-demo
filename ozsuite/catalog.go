@@ -52,6 +52,7 @@ var PageGroups = []PageGroup{
 		{"GraphQL", "/graphql-examples", "Run example GraphQL queries against the SDL-first lighthouse server of this Laravel Go demo and read the results in the browser."},
 		{"Payments and APIs", "/payments", "Mollie, PayPal, OpenAI and geocoding clients for Laravel Go, answered from a dry-run recorder so nothing leaves the demo."},
 		{"Notifications", "/notifications", "Send test notifications through Telegram, WhatsApp, Twilio, NetGSM, SendGrid and more, recorded in dry-run mode for Laravel Go."},
+		{"Web Push", "/webpush", "Subscribe your browser and send it a VAPID encrypted Web Push notification through the Laravel Go notification system and the webpush package."},
 	}},
 	{Title: "Tools", Pages: []Page{
 		{"Developer", "/developer", "Developer tools for Laravel Go: generate seeders and migrations from an existing database, browse logs and test with a fake logger."},
@@ -68,7 +69,7 @@ func Pages() []Page {
 	return all
 }
 
-// Catalog is the catalog of the home page: all 44 OzSuite packages for
+// Catalog is the catalog of the home page: all 45 OzSuite packages for
 // Laravel Go, grouped.
 var Catalog = []Package{
 	{"turkiye", "Turkish provinces, districts, regions and postal codes, with validation rules.", "Türkiye and locale", "/address"},
@@ -118,6 +119,7 @@ var Catalog = []Package{
 	{"iletimerkezi", "İleti Merkezi SMS notifications.", "Messaging and mail", "/notifications"},
 	{"mutlucell", "Mutlucell SMS notifications.", "Messaging and mail", "/notifications"},
 	{"sendgrid", "SendGrid mail transport.", "Messaging and mail", "/notifications"},
+	{"webpush", "Web Push notifications to browsers with VAPID and encrypted payloads.", "Messaging and mail", "/webpush"},
 
 	{"seedgen", "Seeders generated from existing rows.", "Developer tools", "/developer"},
 	{"migrationgen", "Migrations generated from an existing database.", "Developer tools", "/developer"},
