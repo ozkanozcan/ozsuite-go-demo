@@ -3,6 +3,7 @@
 package notifications
 
 import (
+	"context"
 	"fmt"
 
 	"go.laravel.com/mail"
@@ -36,7 +37,7 @@ type Demo struct {
 
 // Messages builds the message of the package channel that d names. The
 // recipient is not set here: the channel takes it from the route.
-func (d Demo) Messages(notification.Routes) (notification.Messages, error) {
+func (d Demo) Messages(context.Context, notification.Routes) (notification.Messages, error) {
 	var message any
 	switch d.Channel {
 	case telegram.ChannelName:
@@ -65,6 +66,6 @@ type Mail struct {
 }
 
 // Build implements mail.Mailable.
-func (m Mail) Build() mail.Message {
+func (m Mail) Build(context.Context) mail.Message {
 	return mail.Message{Subject: m.Subject, Text: m.Body}
 }

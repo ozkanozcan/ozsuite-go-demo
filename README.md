@@ -9,7 +9,7 @@ helpers, model hooks, notification channels, a mail transport, console commands 
 OzSuite packages are community packages, not official Laravel packages. The Laravel Rust counterpart of this
 application is [ozkanozcan/ozsuite-rust-demo](https://github.com/ozkanozcan/ozsuite-rust-demo).
 
-> Laravel Go (`go.laravel.com` v0.4.0) and the OzSuite packages are in beta. APIs may change before 1.0.
+> Laravel Go (`go.laravel.com` v0.5.0) and the OzSuite packages are in beta. APIs may change before 1.0.
 
 Live demo: [https://godemo.ozkanozcan.com](https://godemo.ozkanozcan.com)
 
@@ -116,7 +116,7 @@ The demo runs publicly at <https://godemo.ozkanozcan.com>. It is the same applic
   must be paths on this site.
 - The framework's throttle limits each client to 10 writes a minute, 30 image, export, generator or GraphQL
   requests a minute and 300 requests a minute in all. A client is its address as the framework resolves it
-  (`r.IP()`): the demo trusts only private networks and Cloudflare's ranges as proxies, so a client cannot choose
+  (`r.IPNetwork()`: an IPv4 address, or the `/64` network of an IPv6 one): the demo trusts only private networks and Cloudflare's ranges as proxies, so a client cannot choose
   its address with an `X-Forwarded-For` header.
 - Every response carries a Content-Security-Policy and the usual security headers, and every page shows a banner.
 - Search engines may index the home page and the pages of the top navigation, on the canonical host only: the

@@ -202,7 +202,7 @@ func (g publicGuard) guard(r *web.Request, next web.Next) *web.Response {
 	r.Body = http.MaxBytesReader(nil, r.Body, limit)
 	r.SetLimits(web.Limits{Body: MaxBody, Uploads: MaxUpload, Fields: MaxFields, Files: 1})
 
-	key := "ip:" + r.IP()
+	key := "ip:" + r.IPNetwork()
 	throttles := []middleware.Throttle{throttle("public-all", key, AllLimits)}
 	switch {
 	case !isRead(r.Method):

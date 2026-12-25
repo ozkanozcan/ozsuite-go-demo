@@ -1,6 +1,8 @@
 package notifications
 
 import (
+	"context"
+
 	"go.laravel.com/notification"
 
 	"github.com/ozkanozcan/ozsuite-go/laravelgo/webpush"
@@ -17,7 +19,7 @@ type PushDemo struct {
 
 // Messages builds the webpush message. The recipient is not set here: the
 // channel looks up the subscriptions of the route it is sent to.
-func (n PushDemo) Messages(notification.Routes) (notification.Messages, error) {
+func (n PushDemo) Messages(context.Context, notification.Routes) (notification.Messages, error) {
 	message := webpush.NewMessage().
 		WithTitle(n.Title).
 		WithBody(n.Body).
